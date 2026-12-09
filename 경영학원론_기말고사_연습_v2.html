@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>경영학원론 기말고사 연습 v2</title>
+<style>
+:root{
+  --bg:#f6f4ef; --paper:#fffdf8; --ink:#1f2430; --sub:#5d6474; --line:#e3ddd0;
+  --pri:#24467a; --pri-soft:#e7eef9; --acc:#b5462f; --ok:#1d7a46; --ok-soft:#e3f4ea;
+  --ng:#b3261e; --ng-soft:#fbe7e5; --warn:#a86a00; --warn-soft:#fff4dc;
+  --l1:#2f7d6d; --l2:#2c5aa0; --l3:#8a3fa0; --radius:14px;
+  --kfont:"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+  --qfont:"Noto Serif KR","Nanum Myeongjo","AppleMyungjo","Batang","바탕",serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--kfont);font-size:16px;line-height:1.6}
+button{font-family:inherit;font-size:.95rem;cursor:pointer}
+header.top{background:var(--pri);color:#fff;padding:14px 20px 0;position:sticky;top:0;z-index:20;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.top-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;max-width:1100px;margin:0 auto}
+.brand{font-weight:800;font-size:1.15rem;letter-spacing:-.01em}
+.brand small{display:block;font-weight:400;font-size:.78rem;opacity:.8}
+.chips{display:flex;gap:6px;margin-left:auto;align-items:center}
+.chips span{font-size:.8rem;opacity:.85;margin-right:2px}
+.chip{border:1.5px solid rgba(255,255,255,.55);background:transparent;color:#fff;border-radius:999px;padding:3px 12px;font-weight:700}
+.chip.on{background:#fff;color:var(--pri);border-color:#fff}
+nav.tabs{display:flex;gap:2px;overflow-x:auto;max-width:1100px;margin:10px auto 0;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{background:transparent;border:0;color:rgba(255,255,255,.78);padding:9px 14px;border-radius:10px 10px 0 0;white-space:nowrap;font-weight:600}
+nav.tabs button.on{background:var(--bg);color:var(--pri)}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 80px}
+section.view{display:none}section.view.on{display:block}
+h2{font-size:1.25rem;margin:.2em 0 .6em}
+h3{font-size:1.05rem;margin:1.2em 0 .5em}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin-bottom:16px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.grid{display:grid;gap:12px}
+.g4{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.stat b{display:block;font-size:1.6rem;line-height:1.2;color:var(--pri)}
+.stat span{font-size:.85rem;color:var(--sub)}
+.muted{color:var(--sub);font-size:.9rem}
+.btn{border:1.5px solid var(--pri);background:#fff;color:var(--pri);border-radius:10px;padding:8px 16px;font-weight:700}
+.btn:hover{background:var(--pri-soft)}
+.btn.pri{background:var(--pri);color:#fff}
+.btn.pri:hover{filter:brightness(1.1)}
+.btn.ghost{border-color:var(--line);color:var(--sub)}
+.btn.flag.on{background:var(--warn-soft);border-color:var(--warn);color:var(--warn)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.big{padding:12px 22px;font-size:1rem}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row.end{justify-content:flex-end}
+.spacer{flex:1}
+select,input[type=text].f{font-family:inherit;font-size:.92rem;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:#fff}
+label.ck{display:inline-flex;gap:5px;align-items:center;font-size:.9rem;color:var(--sub)}
+.progress{height:10px;background:#e8e3d7;border-radius:99px;overflow:hidden}
+.progress>i{display:block;height:100%;background:linear-gradient(90deg,var(--pri),#4a7bc4);border-radius:99px;transition:width .3s}
+.pmeta{display:flex;justify-content:space-between;font-size:.82rem;color:var(--sub);margin:4px 0 12px}
+/* ----- exam paper ----- */
+.paper{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:22px 26px 20px;box-shadow:0 3px 12px rgba(36,70,122,.06)}
+.qhead{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:12px}
+.tag{font-size:.75rem;font-weight:700;padding:2px 9px;border-radius:99px;background:#eef0f4;color:var(--sub)}
+.tag.ch{background:var(--pri-soft);color:var(--pri)}
+.tag.lv1{background:#e1f2ee;color:var(--l1)}.tag.lv2{background:#e3ebf8;color:var(--l2)}.tag.lv3{background:#f2e6f6;color:var(--l3)}
+.tag.star{background:#fff1e0;color:#b4610b}
+.tag.flagged{background:var(--warn-soft);color:var(--warn)}
+.qno{font-weight:800;font-size:1.05rem;margin-right:4px}
+.qinst{font-family:var(--qfont);font-weight:700;margin:2px 0 10px}
+.qtext{font-family:var(--qfont);font-size:1.22rem;line-height:2.35;word-break:keep-all;letter-spacing:-.005em;padding:14px 16px;border:1.5px solid #d9d2c2;border-radius:6px;background:#fff}
+.bl{display:inline-flex;align-items:baseline;gap:2px;white-space:nowrap;margin:0 2px}
+.bn{font-family:var(--kfont);font-size:.82rem;font-weight:800;color:var(--acc)}
+.qtext input{font-family:var(--kfont);font-size:1.05rem;border:0;border-bottom:2px solid var(--ink);background:#f7f5ef;padding:0 6px;width:6.5em;min-width:6.5em;max-width:22em;text-align:center;outline:none;border-radius:3px 3px 0 0;color:var(--pri);font-weight:700}
+.qtext input:focus{background:var(--pri-soft);border-bottom-color:var(--pri)}
+.qtext input.ok{background:var(--ok-soft);border-bottom-color:var(--ok);color:var(--ok)}
+.qtext input.ng{background:var(--ng-soft);border-bottom-color:var(--ng);color:var(--ng);text-decoration:line-through}
+.answers-line{display:flex;flex-wrap:wrap;gap:6px 22px;margin:14px 0 4px;font-family:var(--qfont);font-size:1.02rem}
+.answers-line span{min-width:9em;border-bottom:1px dashed #bbb;padding:0 4px 2px}
+.qbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px}
+.hint{font-size:.8rem;color:var(--sub)}
+/* ----- result ----- */
+.result{margin-top:16px;border-radius:12px;padding:16px 18px;border:1.5px solid}
+.result.ok{background:var(--ok-soft);border-color:#a9d9bc}
+.result.ng{background:var(--ng-soft);border-color:#efb7b1}
+.result.part{background:var(--warn-soft);border-color:#ebcf8e}
+.verdict{font-weight:800;font-size:1.1rem;margin-bottom:8px}
+.result h4{margin:14px 0 6px;font-size:.92rem;color:var(--sub);text-transform:none}
+.full{font-family:var(--qfont);font-size:1.08rem;line-height:2;background:#fff;border-radius:8px;padding:10px 14px;border:1px solid var(--line);word-break:keep-all}
+mark.a{background:#dff0e6;color:var(--ok);font-weight:800;padding:0 4px;border-radius:4px}
+mark.a.x{background:#fde2df;color:var(--ng)}
+table.bt{width:100%;border-collapse:collapse;font-size:.92rem;background:#fff;border-radius:8px;overflow:hidden}
+table.bt th,table.bt td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+table.bt th{background:#f3f0e8;font-weight:700}
+td.okc{color:var(--ok);font-weight:700}td.ngc{color:var(--ng);font-weight:700}
+.alt{font-size:.8rem;color:var(--sub)}
+ul.terms{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px}
+ul.terms li{background:#fff;border:1px solid var(--line);border-radius:8px;padding:3px 10px;font-size:.88rem}
+ul.terms li b{color:var(--pri)}
+.vi{background:#fff;border-left:4px solid var(--pri);padding:8px 12px;border-radius:0 8px 8px 0}
+.why{background:#fff;border-left:4px solid var(--acc);padding:8px 12px;border-radius:0 8px 8px 0}
+/* ----- O/X ----- */
+.oxbtns{display:flex;gap:14px;margin-top:16px}
+.oxbtns button{flex:1;font-size:2.2rem;font-weight:900;padding:14px 0;border-radius:14px;border:2px solid var(--line);background:#fff}
+.oxbtns button.o{color:#1f5fbf}.oxbtns button.x{color:var(--ng)}
+.oxbtns button.sel{outline:3px solid var(--pri)}
+.oxbtns button:disabled{cursor:default}
+.oxtext{font-family:var(--qfont);font-size:1.2rem;line-height:1.9;word-break:keep-all}
+/* ----- mock ----- */
+.mgrid{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px}
+.mgrid button{width:38px;height:38px;border-radius:9px;border:1.5px solid var(--line);background:#fff;font-weight:700;position:relative}
+.mgrid button.cur{border-color:var(--pri);color:var(--pri);box-shadow:0 0 0 2px var(--pri-soft)}
+.mgrid button.done{background:var(--pri-soft)}
+.mgrid button.fl::after{content:"";position:absolute;top:3px;right:3px;width:7px;height:7px;border-radius:50%;background:var(--warn)}
+.mgrid button.r-ok{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.mgrid button.r-ng{background:var(--ng-soft);border-color:var(--ng);color:var(--ng)}
+.timer{font-variant-numeric:tabular-nums;font-weight:800;font-size:1.1rem;color:var(--pri)}
+.timer.low{color:var(--ng)}
+/* ----- lists ----- */
+.item{border:1px solid var(--line);border-radius:12px;background:#fff;padding:12px 14px;margin-bottom:10px}
+.item .t{font-family:var(--qfont);line-height:1.8;word-break:keep-all}
+table.ku{width:100%;border-collapse:collapse;font-size:.9rem}
+table.ku th,table.ku td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left}
+table.ku th{color:var(--sub);font-weight:700;font-size:.8rem;position:sticky;top:0;background:var(--paper)}
+table.ku tr:hover td{background:#faf7f0}
+.badge{font-size:.74rem;font-weight:800;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.b0{background:#eceae4;color:#7a7568}.b1{background:var(--warn-soft);color:var(--warn)}.b2{background:var(--pri-soft);color:var(--pri)}.b3{background:var(--ok-soft);color:var(--ok)}
+.mini{height:6px;background:#ebe6da;border-radius:9px;overflow:hidden;min-width:70px}
+.mini>i{display:block;height:100%;background:var(--ok)}
+.kw{display:flex;flex-wrap:wrap;gap:8px}
+.kw div{background:#fff;border:1px solid #efc2bd;border-radius:10px;padding:6px 10px;font-size:.88rem}
+.kw b{color:var(--ng)}.kw small{color:var(--sub)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(30px);opacity:0;background:#1f2430;color:#fff;padding:10px 18px;border-radius:12px;font-size:.92rem;transition:.25s;z-index:99;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.empty{padding:30px;text-align:center;color:var(--sub)}
+.note{font-size:.85rem;background:var(--warn-soft);border:1px solid #ebd39a;border-radius:10px;padding:10px 14px}
+.lvbar{display:flex;height:12px;border-radius:99px;overflow:hidden;margin:6px 0}
+.lvbar i{display:block}
+.legend{display:flex;gap:14px;font-size:.8rem;color:var(--sub)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+@media (max-width:640px){
+  .paper{padding:16px 14px}
+  .qtext{font-size:1.08rem;line-height:2.25;padding:10px}
+  .qtext input{font-size:.98rem}
+  .brand{font-size:1rem}
+}
+@media print{header.top,.qbar,nav{display:none}}
+
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-row">
+    <div class="brand">경영학원론 기말고사 연습 v2<small>4장 경영환경론 · 5장 계획수립 · 8장 지휘 — 문장형 빈칸 채우기</small></div>
+    <div class="chips"><span>Chương:</span>
+      <button class="chip" data-ch="4">4장</button><button class="chip" data-ch="5">5장</button><button class="chip" data-ch="8">8장</button>
+    </div>
+  </div>
+  <nav class="tabs">
+    <button data-v="home">🏠 홈</button>
+    <button data-v="full">🎯 전체 범위 빈칸</button>
+    <button data-v="blank">✏️ 빈칸 연습</button>
+    <button data-v="ox">⭕ O/X</button>
+    <button data-v="mock">⏱ 모의고사</button>
+    <button data-v="wrong">📒 오답노트</button>
+    <button data-v="track">📊 지식 추적</button>
+  </nav>
+</header>
+<main>
+  <section class="view" id="v-home"></section>
+  <section class="view" id="v-full"></section>
+  <section class="view" id="v-blank"></section>
+  <section class="view" id="v-ox"></section>
+  <section class="view" id="v-mock"></section>
+  <section class="view" id="v-wrong"></section>
+  <section class="view" id="v-track"></section>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+const KU=[],QB=[],OX=[];
+// ===== CHƯƠNG 4. 경영환경론 =====
+// KU: [id, chương, mục, tên đơn vị kiến thức, mức quan trọng (1-3 sao), "thuật ngữ:nghĩa;..."]
+KU.push(
+["4-01",4,"4.1 기업환경의 의의","경영환경의 의의 (성장·생존)",3,"경영환경(기업환경):môi trường kinh doanh;성장:tăng trưởng;생존:sinh tồn;대응:ứng phó"],
+["4-02",4,"4.1 기업환경의 의의","개방시스템 (조달 → 공급)",3,"개방시스템:hệ thống mở;폐쇄시스템:hệ thống đóng;상호작용:tương tác;조달:huy động, thu mua;공급:cung cấp"],
+["4-03",4,"4.1 기업환경의 의의","환경분석 → 전략수립 / 변화 vs 대응",3,"환경분석:phân tích môi trường;전략수립:lập chiến lược;선행:đi trước;변화:thay đổi (môi trường kiểm soát được);대응:ứng phó (môi trường không kiểm soát được)"],
+["4-04",4,"4.2 경영환경의 구조와 분류","간접환경(일반환경)의 4요소",3,"간접환경:môi trường gián tiếp;일반환경:môi trường chung;정치·법률적 환경:môi trường chính trị–pháp luật;기술적 환경:môi trường công nghệ"],
+["4-05",4,"4.2 경영환경의 구조와 분류","업무환경의 6요소",3,"직접환경:môi trường trực tiếp;업무환경:môi trường nghiệp vụ;금융기관:tổ chức tài chính;지역사회:cộng đồng địa phương"],
+["4-06",4,"4.2 경영환경의 구조와 분류","내부환경의 4요소",3,"내부환경:môi trường bên trong;주주:cổ đông;종업원/노동조합:nhân viên/công đoàn;경영자:nhà quản lý;조직문화:văn hóa tổ chức"],
+["4-07",4,"4.2 경영환경의 구조와 분류","SLEPT 분석",2,"SLEPT:Xã hội–Luật–Kinh tế–Chính trị–Công nghệ;일반환경:môi trường chung"],
+["4-08",4,"4.2 경영환경의 구조와 분류","3C 분석 (시장상황분석)",3,"3C 분석:phân tích 3C;고객:khách hàng;자사:công ty mình;시장상황분석:phân tích tình hình thị trường;시장의 매력도:mức hấp dẫn của thị trường"],
+["4-09",4,"4.3 경제적 환경","경제적 환경 (유일하게 직접 영향)",3,"경제적 환경:môi trường kinh tế;유일한:duy nhất;직접적:trực tiếp;재정 및 금융정책:chính sách tài khóa và tiền tệ"],
+["4-10",4,"4.3 경제적 환경","경제체제",2,"경제체제:thể chế kinh tế;자본주의:chủ nghĩa tư bản;사회주의:chủ nghĩa xã hội;정부의 개입 정도:mức can thiệp của chính phủ"],
+["4-11",4,"4.3 경제적 환경","경제상황 (호황·불황)",3,"경제상황:tình hình kinh tế;호황:thịnh vượng, bùng nổ;불황:suy thoái"],
+["4-12",4,"4.3 경제적 환경","국민경제규모·산업구조",2,"국민경제규모:quy mô nền kinh tế quốc dân;산업구조:cơ cấu ngành;인구:dân số;내수시장:thị trường nội địa"],
+["4-13",4,"4.4 사회·문화적 환경","사회·문화적 환경의 개념과 요인",3,"사회·문화적 환경:môi trường xã hội – văn hóa;관습:tập quán;가치관:giá trị quan;생활양식:lối sống;구매행동:hành vi mua"],
+["4-14",4,"4.4 사회·문화적 환경","사회·문화적 환경의 3가지 특징",3,"복합적:phức hợp;국지적:mang tính địa phương;인구통계학적 변수:biến nhân khẩu học"],
+["4-15",4,"4.4 사회·문화적 환경","홉스테드 5차원 · 에드워드 홀",2,"불확실성 회피:né tránh bất định;고배경 문화:văn hóa ngữ cảnh cao;저배경 문화:văn hóa ngữ cảnh thấp;맥락:ngữ cảnh;문서:văn bản"],
+["4-16",4,"4.5 업무환경 — 소비자","소비자 (가장 강력하고 중요한 요인)",3,"소비자:người tiêu dùng (số đông không xác định);고객:khách hàng (đã mua ≥1 lần);판매자 시장:thị trường người bán;구매자 시장:thị trường người mua;보이콧:tẩy chay;바이콧:mua ủng hộ;최종소비자:người tiêu dùng cuối;중간소비자:người tiêu dùng trung gian"],
+["4-17",4,"4.6 업무환경 — 경쟁자","경쟁자 (좁은 의미·넓은 의미)",2,"경쟁자:đối thủ cạnh tranh;동일하거나 유사한:giống hoặc tương tự;소비자가 인식하는:do người tiêu dùng nhận thức"],
+["4-18",4,"4.6 업무환경 — 경쟁자","경쟁강도를 결정짓는 4요인",3,"경쟁강도:cường độ cạnh tranh;경쟁률:tỷ lệ cạnh tranh;성장률:tốc độ tăng trưởng;진입장벽:rào cản gia nhập;대체재:sản phẩm thay thế"],
+["4-19",4,"4.7 업무환경 — 공급자·SCM","공급자",2,"공급자:nhà cung cấp;인적자원:nguồn nhân lực;물적자원:nguồn lực vật chất;학교:trường học (nhà cung cấp nhân lực)"],
+["4-20",4,"4.7 업무환경 — 공급자·SCM","공급체인관리 (SCM)",3,"공급체인관리:quản trị chuỗi cung ứng;공급망관리:quản trị mạng cung ứng;공급사슬관리:quản trị chuỗi cung ứng;수요자:bên có nhu cầu (bên mua);공급처:nơi cung cấp / đầu ra"],
+["4-21",4,"4.8 금융기관·지역사회·정부","금융기관 (자기자본 vs 타인자본)",2,"금융기관:tổ chức tài chính;자본:vốn;자기자본:vốn chủ sở hữu;타인자본:vốn vay (nợ)"],
+["4-22",4,"4.8 금융기관·지역사회·정부","지역사회",2,"지역사회:cộng đồng địa phương;지방자치단체:chính quyền tự trị địa phương;고용:việc làm;세금:thuế;공격의 대상:đối tượng bị công kích"],
+["4-23",4,"4.8 금융기관·지역사회·정부","정부 (체감지수)",2,"정부:chính phủ;연장선:phần nối dài;체감지수:chỉ số cảm nhận thực tế;의지:ý chí"],
+["4-24",4,"4.9 내부환경 — 주주·종업원·노조","주주 (유도와 감시)",2,"주주:cổ đông;전문경영자:nhà quản lý chuyên nghiệp;감시:giám sát;사외이사:giám đốc độc lập;외부회계감사:kiểm toán bên ngoài;스톡옵션:quyền chọn cổ phiếu"],
+["4-25",4,"4.9 내부환경 — 주주·종업원·노조","종업원 · 노동조합",3,"종업원:nhân viên;우리사주제도:chế độ cổ phần nhân viên;성과분배제도:chế độ chia sẻ thành quả;경영참여제도:chế độ tham gia quản lý;노동조합:công đoàn;권익보호:bảo vệ quyền lợi;고용의 안정성:tính ổn định việc làm"],
+["4-26",4,"4.10 내부환경 — 경영자·조직문화","경영자",2,"경영자:nhà quản lý;지휘:chỉ huy;경영목표:mục tiêu kinh doanh"],
+["4-27",4,"4.10 내부환경 — 경영자·조직문화","조직문화",3,"조직문화:văn hóa tổ chức;공유:chia sẻ chung;과업수행행동:hành vi thực hiện công việc;동류집단:nhóm đồng loại"],
+["4-28",4,"4.11 캐롤의 CSR 피라미드","캐롤의 CSR 피라미드 (요구 vs 기대)",3,"경제적 책임:trách nhiệm kinh tế;법적 책임:trách nhiệm pháp lý;윤리적 책임:trách nhiệm đạo đức;자선적 책임:trách nhiệm từ thiện;요구:đòi hỏi (bắt buộc);기대:kỳ vọng"],
+["4-29",4,"4.12 사회적 책임이 요구되는 이유","사회적 책임이 요구되는 4가지 이유",3,"상호의존성 증대:gia tăng phụ thuộc lẫn nhau;불완전시장:thị trường không hoàn hảo;기업영향력 증대:gia tăng ảnh hưởng của doanh nghiệp;외부불경제:ngoại ứng tiêu cực"],
+["4-30",4,"4.12 사회적 책임이 요구되는 이유","외부효과 (외부경제·외부불경제)",3,"외부효과:ngoại ứng;외부경제:ngoại ứng tích cực;외부불경제:ngoại ứng tiêu cực;제3자:bên thứ ba;대가:sự đền bù, giá trả"],
+["4-31",4,"4.13 사회적 책임의 범위","고전적 견해 vs 사회경제학적 견해",2,"고전적 견해:quan điểm cổ điển;사회경제학적 견해:quan điểm kinh tế–xã hội;시장실패:thất bại thị trường;영향력:sức ảnh hưởng"],
+["4-32",4,"4.14 CSR의 현실적 내용","현실적으로 본 CSR의 내용",2,"유지:duy trì;발전:phát triển;이해관계자:các bên liên quan"],
+["4-33",4,"4.15 공유가치창출 (CSV)","공유가치창출 (CSV) vs CSR",3,"공유가치창출(CSV):tạo giá trị chung;본업:hoạt động kinh doanh cốt lõi;핵심역량:năng lực cốt lõi;사회적 가치:giá trị xã hội;사회공헌활동:hoạt động đóng góp xã hội;기부:quyên góp"]
+);
+
+// QB: [KU, level, câu (chỗ trống = [[đáp án chuẩn|đáp án tương đương|...]]), nghĩa tiếng Việt, vì sao từ khóa quan trọng, cờ 'u' = các chỗ trống không phân biệt thứ tự]
+QB.push(
+// 4-01
+["4-01",1,"기업을 둘러싼 [[경영환경|기업환경]]은 기업의 성장 여부는 물론이고 종종 기업의 생존 여부를 결정하므로, 기업은 이에 적절히 대응해야 한다.","Môi trường kinh doanh bao quanh doanh nghiệp quyết định không chỉ việc doanh nghiệp có tăng trưởng hay không mà nhiều khi quyết định cả sự sống còn, nên doanh nghiệp phải ứng phó thích hợp.","Đây là câu mở đầu chương 4 (slide 8). 경영환경 = 기업환경 là hai tên của cùng một khái niệm."],
+["4-01",2,"기업을 둘러싼 경영환경은 기업의 [[성장]] 여부는 물론이고 종종 기업의 [[생존]] 여부를 결정한다.","Môi trường kinh doanh quyết định không chỉ sự tăng trưởng mà nhiều khi cả sự sống còn của doanh nghiệp.","Cặp 성장 – 생존 là nội dung giáo sư dự kiến hỏi. Chú ý chữ 종종 (nhiều khi): câu nói môi trường 'luôn luôn' quyết định sinh tồn là bẫy."],
+["4-01",3,"코로나19 시기에 손님이 많던 식당도 문을 닫아야 했던 사례는, 경영환경이 기업의 성장뿐 아니라 [[생존]] 여부까지 결정한다는 것을 보여 주며, 따라서 기업은 환경 변화에 적절히 [[대응]]해야 한다.","Việc quán ăn đông khách vẫn phải đóng cửa thời COVID-19 cho thấy môi trường quyết định cả sự sống còn, vì vậy doanh nghiệp phải ứng phó thích hợp với thay đổi của môi trường.","Áp dụng định nghĩa vào tình huống: 생존 (sống còn) và động từ 대응 (ứng phó) là hai từ khóa của slide 8."],
+// 4-02
+["4-02",1,"기업은 하나의 [[개방시스템|개방 시스템|open system|오픈시스템]]으로서 자신을 둘러싼 환경과 상호작용을 하면서 성장 및 발전을 도모한다.","Doanh nghiệp là một hệ thống mở, tương tác với môi trường xung quanh để tìm kiếm tăng trưởng và phát triển.","개방시스템 là thuật ngữ gốc của slide 8; đối lập là 폐쇄시스템."],
+["4-02",2,"기업은 하나의 개방시스템으로서 자신을 둘러싼 환경과 [[상호작용]]을 하면서 성장 및 [[발전]]을 도모한다.","Là hệ thống mở, doanh nghiệp tương tác với môi trường để tìm kiếm tăng trưởng và phát triển.","상호작용 giải thích VÌ SAO doanh nghiệp là hệ thống mở; 성장 및 발전 là mục đích của sự tương tác."],
+["4-02",2,"기업은 생산에 필요한 자원을 주위환경에서 [[조달]]하고, 생산된 재화 및 서비스를 다시 환경에 [[공급]]한다.","Doanh nghiệp huy động nguồn lực cần cho sản xuất từ môi trường xung quanh, rồi cung cấp hàng hóa và dịch vụ làm ra trở lại cho môi trường.","Chiều của vòng tuần hoàn: tài nguyên đi VÀO doanh nghiệp = 조달; sản phẩm đi RA môi trường = 공급. Đảo hai từ là bẫy hay gặp."],
+["4-02",3,"스타벅스가 원두·인력·자금을 외부에서 들여와 커피를 만들어 고객에게 판매하는 순환 구조는, 기업이 외부와 교류하지 않는 [[폐쇄시스템|폐쇄 시스템|closed system]]이 아니라 [[개방시스템|개방 시스템|open system]]이라는 것을 보여 준다.","Vòng tuần hoàn Starbucks lấy hạt cà phê, nhân lực, vốn từ bên ngoài rồi bán cà phê cho khách cho thấy doanh nghiệp không phải hệ thống đóng mà là hệ thống mở.","Phân biệt cặp 폐쇄시스템 / 개방시스템 qua ví dụ thực tế."],
+// 4-03
+["4-03",1,"[[환경분석|환경 분석]]이 선행되어야 기업이 나아갈 방향으로 전략을 수립할 수 있다.","Phải phân tích môi trường trước thì doanh nghiệp mới lập được chiến lược theo hướng cần đi.","Giáo sư nhấn mạnh: phân tích môi trường là ưu tiên số 1, làm TRƯỚC lập chiến lược."],
+["4-03",2,"교수님은 환경분석이 [[선행]]되어야 하며, 그 결과를 바탕으로 [[전략수립|전략 수립|전략]]이 이루어져야 한다고 강조했다.","Giáo sư nhấn mạnh rằng phân tích môi trường phải đi trước, rồi dựa vào kết quả đó mới lập chiến lược.","Bẫy đảo thứ tự: 'lập chiến lược rồi mới phân tích môi trường' là SAI. 선행 = đi trước."],
+["4-03",3,"기업이 통제할 수 있는 내부환경은 기업이 주도적으로 [[변화]]시킬 수 있지만, 통제할 수 없는 업무환경과 일반환경에 대해서는 플랜 A·B·C를 준비하여 [[대응]]해야 한다.","Môi trường bên trong (kiểm soát được) thì doanh nghiệp chủ động thay đổi; còn môi trường nghiệp vụ và môi trường chung (không kiểm soát được) thì phải chuẩn bị plan A, B, C để ứng phó.","Cặp động từ 변화 (thay đổi) – 대응 (ứng phó) gắn với môi trường kiểm soát được / không kiểm soát được."],
+// 4-04
+["4-04",1,"간접환경은 다른 말로 [[일반환경|일반 환경]]이라고도 하며, 모든 기업에 공통적으로 영향을 미치는 가장 바깥쪽의 환경이다.","Môi trường gián tiếp còn gọi là môi trường chung, là lớp ngoài cùng ảnh hưởng chung đến mọi doanh nghiệp.","간접환경 = 일반환경 (그림 4-2). Đừng nhầm với 업무환경."],
+["4-04",2,"간접환경(일반환경)은 경제적 환경, [[정치·법률적|정치법률적|정치적·법률적|정치적법률적|정치·법률]] 환경, 사회·문화적 환경, [[기술적|기술]] 환경의 네 가지로 구성된다.","Môi trường gián tiếp (môi trường chung) gồm 4 thành phần: kinh tế, chính trị–pháp luật, xã hội–văn hóa, công nghệ.","Phải nhớ đủ 4 thành phần của 일반환경 (slide 10). 정부 KHÔNG nằm ở đây mà ở 업무환경."],
+["4-04",3,"편의점 CU 입장에서 물가 상승, 아르바이트 근로시간 관련 법률, 1인 가구 증가, QR 결제 확산은 모두 경영자가 통제할 수 없는 [[간접환경|일반환경]]에 해당하므로, 기업은 이를 변화시키기보다 [[대응]]해야 한다.","Với CU, lạm phát, luật giờ làm thêm, xu hướng hộ 1 người, thanh toán QR đều thuộc môi trường gián tiếp mà nhà quản lý không kiểm soát được, nên doanh nghiệp phải ứng phó chứ không thay đổi được.","Nhận diện 4 yếu tố của 일반환경 trong tình huống và chọn đúng động từ 대응."],
+// 4-05
+["4-05",1,"직접환경 중 외부환경은 [[업무환경|과업환경|task environment]]이라고 하며, 소비자·경쟁자·공급자·금융기관·지역사회·정부로 구성된다.","Phần bên ngoài của môi trường trực tiếp gọi là môi trường nghiệp vụ, gồm người tiêu dùng, đối thủ, nhà cung cấp, tổ chức tài chính, cộng đồng địa phương, chính phủ.","Chữ 외부환경 xuất hiện ở cả hai nhánh; nhánh trực tiếp gọi là 업무환경."],
+["4-05",2,"업무환경은 소비자, [[경쟁자]], 공급자, [[금융기관|금융 기관]], 지역사회, 정부의 여섯 가지 요인으로 구성된다.","Môi trường nghiệp vụ gồm 6 yếu tố: người tiêu dùng, đối thủ, nhà cung cấp, tổ chức tài chính, cộng đồng địa phương, chính phủ.","6 thành phần của 업무환경 là nội dung slide 10; 금융기관 hay bị quên."],
+["4-05",3,"정치·법률적 환경은 일반환경에 속하지만, 그 연장선에 있는 [[정부]]는 직접환경 중 외부환경인 [[업무환경|과업환경]]에 속한다.","Môi trường chính trị–pháp luật thuộc môi trường chung, nhưng chính phủ – phần nối dài của nó – lại thuộc môi trường nghiệp vụ (bên ngoài, trực tiếp).","Bẫy phân loại kinh điển: 정부 = 업무환경, 정치·법률적 환경 = 일반환경."],
+// 4-06
+["4-06",1,"직접환경 중 [[내부환경|내부 환경]]은 주주, 종업원/노동조합, 경영자, 조직문화로 구성된다.","Phần bên trong của môi trường trực tiếp gồm cổ đông, nhân viên/công đoàn, nhà quản lý, văn hóa tổ chức.","내부환경 là lõi trong cùng của 그림 4-2."],
+["4-06",2,"내부환경은 주주, 종업원/노동조합, [[경영자]], [[조직문화|조직 문화|기업문화]]로 구성되며, 기업이 주도적으로 변화시킬 수 있다.","Môi trường bên trong gồm cổ đông, nhân viên/công đoàn, nhà quản lý, văn hóa tổ chức, và doanh nghiệp có thể chủ động thay đổi.","4 thành phần của 내부환경 + đặc điểm 'thay đổi được'.","u"],
+["4-06",3,"회사 내부에 형성된 친절한 서비스 습관은 일반환경의 사회·문화적 환경이 아니라 [[내부환경|내부 환경]]의 구성요소인 [[조직문화|조직 문화|기업문화]]에 해당한다.","Thói quen phục vụ thân thiện hình thành trong công ty không thuộc môi trường xã hội–văn hóa (môi trường chung) mà là văn hóa tổ chức – thành phần của môi trường bên trong.","Phân biệt 조직문화 (내부환경) ≠ 사회·문화적 환경 (일반환경)."],
+// 4-07
+["4-07",1,"일반환경(간접환경)을 분석하는 도구는 사회·문화, 법률, 경제, 정치, 기술의 머리글자를 딴 [[SLEPT]] 분석이다.","Công cụ phân tích môi trường chung (gián tiếp) là phân tích SLEPT, lấy chữ cái đầu của xã hội–văn hóa, luật, kinh tế, chính trị, công nghệ.","SLEPT là 'trục' thứ nhất của phân tích môi trường (giảng)."],
+["4-07",2,"환경분석의 두 축 중 SLEPT 분석은 [[일반환경|간접환경]]을, 3C 분석은 [[업무환경|과업환경]]을 분석하는 도구이다.","Trong hai trục phân tích môi trường, SLEPT phân tích môi trường chung, còn 3C phân tích môi trường nghiệp vụ.","Ghép đúng công cụ – đối tượng: SLEPT ↔ 일반환경, 3C ↔ 업무환경."],
+// 4-08
+["4-08",1,"업무환경을 분석하는 3C 분석은 다른 말로 [[시장상황분석|시장 상황 분석|시장상황 분석]]이라고 한다.","Phân tích 3C dùng để phân tích môi trường nghiệp vụ, còn gọi là phân tích tình hình thị trường.","Tên khác của 3C do giáo sư nói (giảng)."],
+["4-08",2,"3C 분석은 고객, 경쟁자, [[자사|자기 회사|company]]를 분석하는 것으로, 그중 [[고객|customer]]을 가장 먼저 분석해야 한다.","Phân tích 3C là phân tích khách hàng, đối thủ và công ty mình; trong đó phải phân tích khách hàng trước tiên.","C thứ ba là 자사, KHÔNG phải 공급자; ưu tiên số 1 là 고객."],
+["4-08",2,"3C 분석에서 고객을 가장 먼저 분석해야 하는 이유는 고객이 시장의 [[매력도]]를 알려 주기 때문이다.","Trong 3C phải phân tích khách hàng trước vì khách hàng cho biết mức hấp dẫn của thị trường.","Lý do ưu tiên khách hàng: 시장의 매력도 — giáo sư nhấn mạnh."],
+["4-08",3,"소개팅에 나가기 전 만날 상대를 분석하는 것은 [[고객]] 분석, 함께 나가는 친구를 분석하는 것은 경쟁자 분석, 나 자신을 돌아보는 것은 [[자사]] 분석에 해당한다.","Trước buổi xem mắt, phân tích người sẽ gặp = phân tích khách hàng, phân tích bạn đi cùng = phân tích đối thủ, nhìn lại bản thân = phân tích công ty mình.","Ví dụ 소개팅 của giáo sư để nhớ 3C."],
+// 4-09
+["4-09",1,"[[경제적 환경|경제적환경|경제환경]]은 간접환경임에도 불구하고 기업에 직접적으로 영향을 미치는 유일한 간접환경이다.","Môi trường kinh tế tuy là môi trường gián tiếp nhưng là môi trường gián tiếp duy nhất ảnh hưởng trực tiếp đến doanh nghiệp.","Câu giáo sư nhắc nhiều lần nhất chương 4."],
+["4-09",2,"경제적 환경은 간접환경임에도 불구하고 기업에 [[직접적]]으로 영향을 미치는 [[유일한|유일]] 간접환경이다.","Môi trường kinh tế là môi trường gián tiếp duy nhất tác động trực tiếp.","Từ 유일한 (duy nhất) và 직접적 hay bị đổi trong câu O/X (ví dụ đổi thành 사회·문화적 환경)."],
+["4-09",2,"경제적 환경은 경제체제, 경제상황, [[국민경제규모|국민경제 규모|경제규모]], 산업구조, [[재정 및 금융정책|재정및금융정책|재정·금융정책|재정금융정책|재정정책과 금융정책]] 등으로 구성된다.","Môi trường kinh tế gồm thể chế kinh tế, tình hình kinh tế, quy mô nền kinh tế quốc dân, cơ cấu ngành, chính sách tài khóa và tiền tệ.","5 thành phần của 경제적 환경 (slide 14).","u"],
+["4-09",3,"기준금리가 인상되자 할부로 자동차를 사는 소비자가 줄어 현대자동차의 판매가 감소했다면, 이는 경제적 환경 중 [[재정 및 금융정책|금융정책|재정및금융정책|재정·금융정책|재정금융정책]]이 기업에 [[직접적]]으로 영향을 미친 사례이다.","Lãi suất cơ bản tăng khiến người mua xe trả góp giảm, doanh số Hyundai giảm: đây là ví dụ chính sách tài khóa – tiền tệ (môi trường kinh tế) ảnh hưởng trực tiếp đến doanh nghiệp.","Nhận diện thành phần của 경제적 환경 trong tình huống và đặc điểm 'tác động trực tiếp'."],
+// 4-10
+["4-10",2,"경제체제는 자본주의, 사회주의, 공산주의 등으로 나뉘며, 기업의 입장에서 이들 체제를 구분하는 기준은 [[정부의 개입 정도|정부 개입 정도|정부의 개입|정부개입|정부 개입]]이다.","Thể chế kinh tế chia thành tư bản, xã hội, cộng sản chủ nghĩa...; từ góc nhìn doanh nghiệp, tiêu chí phân biệt là mức can thiệp của chính phủ.","Tiêu chí phân biệt thể chế kinh tế theo giảng."],
+["4-10",3,"중국은 [[사회주의]] 체제이면서도 시장경제를 운영하는 특수한 사례로, 경제적 환경 중 [[경제체제|경제 체제]]의 예로 들 수 있다.","Trung Quốc là trường hợp đặc biệt: chế độ xã hội chủ nghĩa nhưng vận hành kinh tế thị trường, là ví dụ về thể chế kinh tế.","Ví dụ ngoại lệ của giáo sư về 경제체제."],
+// 4-11
+["4-11",1,"경제적 환경의 구성요소 중 [[경제상황|경제 상황]]은 호황, 불황 등을 의미한다.","Trong môi trường kinh tế, tình hình kinh tế nghĩa là thịnh vượng, suy thoái...","Tên thành phần 경제상황 (slide 14)."],
+["4-11",2,"경기가 좋은 [[호황]]이라고 모든 산업이 좋아지는 것도, 경기가 나쁜 [[불황]]이라고 모든 산업이 나빠지는 것도 아니다.","Kinh tế thịnh vượng không có nghĩa mọi ngành đều tốt, kinh tế suy thoái cũng không có nghĩa mọi ngành đều xấu.","Cặp 호황/불황 và bẫy từ tuyệt đối '모든 산업이 반드시'."],
+["4-11",3,"경기 침체로 가계 소득이 줄자 편의점의 라면과 소주 매출이 오히려 증가했다면, 이는 경제적 환경 중 [[경제상황|경제 상황]]인 [[불황]]이 산업마다 다르게 작용한 사례이다.","Kinh tế suy giảm, thu nhập hộ gia đình giảm nhưng doanh số mì gói và soju lại tăng: đây là ví dụ suy thoái (tình hình kinh tế) tác động khác nhau tùy ngành.","Ví dụ slide 14 (라면, 소주 및 위스키)."],
+// 4-12
+["4-12",2,"교수님은 국민경제규모를 [[인구]]로 판단하며, 내수시장만으로 기업이 성장하려면 약 [[1억|1억명|일억]] 명 이상의 인구가 필요하다고 설명했다.","Giáo sư đánh giá quy mô kinh tế bằng dân số, và nói rằng muốn doanh nghiệp tăng trưởng chỉ bằng thị trường nội địa thì cần khoảng 100 triệu dân trở lên.","Thước đo quy mô và con số 1억 là lời giáo sư (không có trong slide)."],
+["4-12",3,"인구 약 5,100만 명인 한국은 내수시장이 작아 삼성·현대가 수출에 의존하고, 반도체에 지나치게 의존하는 [[산업구조|산업 구조]]도 위험 요인이 되는데, 이는 모두 [[경제적 환경|경제적환경|경제환경]]의 구성요소이다.","Hàn Quốc khoảng 51 triệu dân, thị trường nội địa nhỏ nên Samsung, Hyundai phải xuất khẩu; cơ cấu ngành phụ thuộc quá nhiều vào bán dẫn cũng là rủi ro — tất cả đều là thành phần của môi trường kinh tế.","Kết hợp 국민경제규모 và 산업구조 trong cùng một tình huống."],
+// 4-13
+["4-13",1,"[[사회·문화적 환경|사회문화적 환경|사회·문화적환경|사회문화적환경]]이란 사회 구성원의 생각과 행위에 영향을 미치는 요인을 말한다.","Môi trường xã hội – văn hóa là yếu tố ảnh hưởng đến suy nghĩ và hành vi của các thành viên trong xã hội.","Định nghĩa nguyên văn slide 25, giáo sư nhấn mạnh."],
+["4-13",2,"사회·문화적 환경은 사회 구성원의 [[생각]]과 [[행위|행동]]에 영향을 미치는 요인이다.","Môi trường xã hội – văn hóa ảnh hưởng đến suy nghĩ và hành vi của thành viên xã hội.","Hai đối tượng chịu ảnh hưởng: 생각 và 행위."],
+["4-13",2,"사회·문화적 환경의 구체적인 요인으로는 관습, 전통, 문화, [[가치관]], [[생활양식|생활 양식|라이프스타일]] 등이 있다.","Các yếu tố cụ thể của môi trường xã hội – văn hóa gồm tập quán, truyền thống, văn hóa, giá trị quan, lối sống.","5 yếu tố cụ thể theo slide 25.","u"],
+["4-13",3,"문화는 가치관과 신념을 형성하고 이것이 행동으로 이어지며, 기업이 가장 관심을 두는 행동은 결국 [[구매행동|구매 행동|구매행위]]이므로 기업은 [[사회·문화적 환경|사회문화적 환경|사회·문화적환경|사회문화적환경]]을 이해해야 한다.","Văn hóa hình thành giá trị quan và niềm tin, dẫn đến hành vi, và hành vi doanh nghiệp quan tâm nhất là hành vi mua, nên doanh nghiệp phải hiểu môi trường xã hội – văn hóa.","Chuỗi tác động 문화 → 가치관 → 행동 → 구매행동 (giảng)."],
+// 4-14
+["4-14",1,"사회·문화적 환경은 지역마다 다르게 나타나는 [[국지적]] 성격이 강하다.","Môi trường xã hội – văn hóa mang tính địa phương mạnh, mỗi vùng mỗi khác.","Bẫy: '글로벌 성격이 강하다' là SAI."],
+["4-14",2,"사회·문화적 환경은 다른 환경과 [[복합적]]으로 작용하며, [[인구통계학적|인구 통계학적]] 변수에 의해 좌우되는 경향이 있다.","Môi trường xã hội – văn hóa tác động phức hợp với các môi trường khác và có xu hướng bị chi phối bởi các biến nhân khẩu học.","2 trong 3 đặc điểm của slide 25."],
+["4-14",3,"스타벅스가 베트남에서는 핀 커피 맛 음료를, 한국에서는 벚꽃 시즌 음료를 판매하는 것은 사회·문화적 환경이 글로벌 성격보다 [[국지적]] 성격이 강하기 때문이다.","Starbucks bán đồ uống vị cà phê phin ở Việt Nam và đồ uống mùa hoa anh đào ở Hàn Quốc vì môi trường xã hội – văn hóa mang tính địa phương mạnh hơn tính toàn cầu.","Nhận diện đặc điểm 국지적 trong ví dụ."],
+// 4-15
+["4-15",2,"홉스테드는 IBM 직원 조사를 바탕으로 권위주의, [[불확실성 회피|불확실성회피]], 집단주의 vs 개인주의, 남성성 vs [[여성성]], 장기 vs 단기 지향의 문화 5차원을 제시했다.","Hofstede, dựa trên khảo sát nhân viên IBM, đưa ra 5 chiều văn hóa: quyền uy, né tránh bất định, tập thể vs cá nhân, nam tính vs nữ tính, định hướng dài hạn vs ngắn hạn.","5 chiều của Hofstede (giảng)."],
+["4-15",3,"에드워드 홀에 따르면 '밥 한번 먹자'를 인사로 이해하는 한국은 [[맥락]]을 중시하는 [[고배경|고맥락]] 문화에 해당한다.","Theo Edward Hall, Hàn Quốc – nơi hiểu '밥 한번 먹자' là lời chào – thuộc văn hóa ngữ cảnh cao, coi trọng ngữ cảnh.","Bẫy đảo: 고배경 = 맥락, 저배경 = 문서."],
+["4-15",2,"에드워드 홀의 구분에서 [[저배경|저맥락]] 문화는 맥락보다 [[문서]]를 중시한다.","Theo cách chia của Hall, văn hóa ngữ cảnh thấp coi trọng văn bản hơn ngữ cảnh.","Vế còn lại của cặp 고배경/저배경."],
+// 4-16
+["4-16",1,"업무환경 요인 중 가장 강력하고 중요한 환경요인은 [[소비자]]이다.","Trong các yếu tố của môi trường nghiệp vụ, yếu tố mạnh nhất và quan trọng nhất là người tiêu dùng.","Slide 33: '가장 강력하고 중요한 환경요인'."],
+["4-16",2,"일반환경 요인에 의해 소비자의 구매행태가 달라지면서 시장은 [[판매자 시장|판매자시장]]에서 [[구매자 시장|구매자시장]]으로 이동하였다.","Do yếu tố môi trường chung làm thay đổi hành vi mua của người tiêu dùng, thị trường đã chuyển từ thị trường người bán sang thị trường người mua.","Chiều mũi tên 판매자 → 구매자; đảo chiều là bẫy."],
+["4-16",2,"소비자 운동의 활성화 정도에 따라 소비자의 영향력이 달라지며, 소비자 운동은 불매 운동인 [[보이콧|boycott]]에서 구매 운동인 [[바이콧|buycott]]으로 변화하고 있다.","Ảnh hưởng của người tiêu dùng thay đổi theo mức độ sôi nổi của phong trào tiêu dùng, và phong trào đang chuyển từ tẩy chay sang mua ủng hộ.","Chiều 보이콧 → 바이콧 (slide 33)."],
+["4-16",2,"소비자는 [[최종소비자|최종 소비자]]와, 도매상·소매상처럼 구매와 판매를 함께 하는 [[중간소비자|중간 소비자]]로 구분된다.","Người tiêu dùng được chia thành người tiêu dùng cuối cùng và người tiêu dùng trung gian như bán buôn, bán lẻ (vừa mua vừa bán).","Hai loại người tiêu dùng của slide 33."],
+["4-16",3,"교수님 설명에 따르면 불특정 다수를 뜻하는 [[소비자]]와 달리, [[고객]]은 자사 제품을 한 번 이상 구매한 사람을 의미한다.","Theo giáo sư, khác với người tiêu dùng (số đông không xác định), khách hàng là người đã mua sản phẩm của công ty ít nhất một lần.","Giáo sư nhấn mạnh phân biệt 소비자 / 고객; câu O/X hay đảo hai từ."],
+["4-16",3,"GS25가 유통업체로부터 상품을 사들여 학생에게 판매할 때, GS25는 [[중간소비자|중간 소비자]]이고 학생은 [[최종소비자|최종 소비자]]이다.","Khi GS25 mua hàng từ nhà phân phối rồi bán cho sinh viên, GS25 là người tiêu dùng trung gian còn sinh viên là người tiêu dùng cuối cùng.","Áp dụng phân loại 최종/중간소비자 vào tình huống."],
+// 4-17
+["4-17",2,"경쟁자는 좁은 의미로 동일하거나 [[유사한]] 제품·서비스를 제공하는 기업이지만, 넓은 의미로는 [[소비자]]가 인식하는 경쟁자를 말한다.","Theo nghĩa hẹp, đối thủ là doanh nghiệp cung cấp sản phẩm/dịch vụ giống hoặc tương tự; theo nghĩa rộng là đối thủ do người tiêu dùng nhận thức.","Định nghĩa slide 35 + nghĩa rộng theo giảng."],
+["4-17",3,"넷플릭스와 유튜브는 제품은 다르지만 소비자의 여가 시간을 두고 다투므로, 넓은 의미에서 서로의 [[경쟁자]]라고 할 수 있다.","Netflix và YouTube khác sản phẩm nhưng cùng tranh thời gian rảnh của người tiêu dùng, nên theo nghĩa rộng là đối thủ của nhau.","Bẫy: '경쟁자는 오직 동일 카테고리 기업만' là SAI."],
+// 4-18
+["4-18",1,"경쟁강도를 결정짓는 요인은 기존 기업간의 경쟁률, 산업의 성장률, [[진입장벽|진입 장벽]], 대체재의 수이다.","Các yếu tố quyết định cường độ cạnh tranh là tỷ lệ cạnh tranh giữa doanh nghiệp hiện có, tốc độ tăng trưởng ngành, rào cản gia nhập, số sản phẩm thay thế.","4 yếu tố của 그림 4-5."],
+["4-18",2,"기존 기업간의 경쟁률이 높을수록, 그리고 [[대체재]]의 수가 많을수록 경쟁강도는 [[높아진다|높다|커진다|강해진다]].","Tỷ lệ cạnh tranh giữa các doanh nghiệp hiện có càng cao, số sản phẩm thay thế càng nhiều thì cường độ cạnh tranh càng cao.","Hai yếu tố tỷ lệ THUẬN."],
+["4-18",2,"산업의 [[성장률]]이 높을수록, 그리고 [[진입장벽|진입 장벽]]이 높을수록 경쟁강도는 낮아진다.","Tốc độ tăng trưởng ngành càng cao và rào cản gia nhập càng cao thì cường độ cạnh tranh càng thấp.","Hai yếu tố tỷ lệ NGHỊCH — bẫy O/X kinh điển."],
+["4-18",3,"한국 편의점 시장은 이미 포화되어 산업의 [[성장률]]이 낮기 때문에 CU, GS25, 세븐일레븐 간의 경쟁강도가 [[높다|높아진다|높아졌다|크다|강하다]].","Thị trường cửa hàng tiện lợi Hàn Quốc đã bão hòa, tốc độ tăng trưởng thấp nên cạnh tranh giữa CU, GS25, 7-Eleven cao.","Áp dụng chiều tác động của 성장률 (nghịch)."],
+["4-18",3,"반도체 산업은 막대한 자본이 필요해 [[진입장벽|진입 장벽]]이 높으므로 신규 진입이 어려워 경쟁강도가 [[낮아진다|낮다|낮아졌다|작다|약하다]].","Ngành bán dẫn cần vốn cực lớn nên rào cản gia nhập cao, doanh nghiệp mới khó vào, do đó cường độ cạnh tranh thấp.","Áp dụng chiều tác động của 진입장벽 (nghịch)."],
+// 4-19
+["4-19",2,"인적자원과 물적자원은 외부에서 공급되며, 슬라이드에서 제시한 인적자원의 공급자는 [[학교]]이다.","Nguồn nhân lực và vật lực đều được cung cấp từ bên ngoài; nhà cung cấp nhân lực mà slide nêu là trường học.","Slide 37: 인적자원의 공급자 = 학교."],
+["4-19",2,"기업이 사용하는 [[인적자원|인적 자원]]과 [[물적자원|물적 자원]]은 모두 외부의 공급자로부터 공급된다.","Nguồn nhân lực và nguồn lực vật chất mà doanh nghiệp sử dụng đều do nhà cung cấp bên ngoài cung cấp.","Hai loại nguồn lực của 공급자.","u"],
+// 4-20
+["4-20",1,"[[공급체인관리|공급망관리|공급사슬관리|SCM|supply chain management]]를 통해 수요자는 양질의 자원을 안정적으로 공급받고, 공급자 역시 안정적인 공급처를 확보할 수 있다.","Nhờ quản trị chuỗi cung ứng, bên mua nhận nguồn lực chất lượng ổn định, bên cung cấp cũng có nơi tiêu thụ ổn định.","Định nghĩa SCM theo slide 37."],
+["4-20",2,"SCM을 통해 [[수요자]]는 양질의 자원을 안정적으로 공급받고, [[공급자]] 역시 안정적인 공급처를 확보할 수 있다.","Nhờ SCM, bên có nhu cầu nhận nguồn lực chất lượng ổn định, nhà cung cấp cũng có nơi tiêu thụ ổn định.","SCM có lợi cho CẢ HAI phía: 수요자 và 공급자."],
+["4-20",2,"공급체인관리는 [[공급망관리|공급망 관리]] 또는 [[공급사슬관리|공급사슬 관리|공급 사슬 관리]]라고도 부른다.","Quản trị chuỗi cung ứng còn được gọi là 공급망관리 hoặc 공급사슬관리.","3 tên gọi của SCM.","u"],
+["4-20",3,"코로나19 시기 반도체 부족으로 자동차 생산이 멈춘 사례가 보여 주듯, SCM의 궁극적인 목적은 개별 기업이 아닌 [[공급망 전체|공급망전체|전체 공급망|공급사슬 전체|공급체인 전체|사슬 전체|전체]]의 이익과 유지이다.","Như việc sản xuất ô tô bị dừng vì thiếu chip thời COVID-19, mục đích cuối cùng của SCM là lợi ích và sự duy trì của toàn chuỗi cung ứng chứ không phải từng doanh nghiệp.","Bẫy: 'SCM의 목적은 개별 기업의 이익 극대화' là SAI."],
+// 4-21
+["4-21",1,"금융기관은 [[자본]]이라는 물적자원을 공급하는 공급자이다.","Tổ chức tài chính là nhà cung cấp nguồn lực vật chất gọi là vốn.","Slide 38."],
+["4-21",2,"기업의 자본조달방법에는 자기자본과 [[타인자본|타인 자본]]이 있으며, 후자는 [[금융기관|금융 기관]]을 통하여 조달한다.","Phương thức huy động vốn gồm vốn chủ sở hữu và vốn vay; vốn vay được huy động qua tổ chức tài chính.","타인자본 đến từ 금융기관, KHÔNG phải cổ đông."],
+// 4-22
+["4-22",1,"지역사회는 시, 군, 구 등의 [[지방자치단체|지방 자치 단체|지자체]]를 말한다.","Cộng đồng địa phương là các chính quyền tự trị địa phương như thành phố, huyện, quận.","Định nghĩa slide 39."],
+["4-22",2,"기업은 지역사회 주민들에게 [[고용]]의 기회를 제공하고, 지방정부에 [[세금]]을 납부하며, 지역의 여러 기업들과 협력관계를 맺어 지역사회에 기여한다.","Doanh nghiệp đóng góp cho cộng đồng bằng cách tạo cơ hội việc làm cho cư dân, nộp thuế cho chính quyền địa phương, hợp tác với các doanh nghiệp trong vùng.","3 cách đóng góp cho 지역사회."],
+["4-22",3,"공장이 소음과 오염으로 지역사회에 피해를 입히는 경우, 그 기업은 지역사회의 [[공격]]의 대상이 된다.","Nếu nhà máy gây hại cho cộng đồng bằng tiếng ồn, ô nhiễm thì doanh nghiệp đó trở thành đối tượng bị cộng đồng công kích.","Quan hệ hai chiều với 지역사회 (slide 39)."],
+// 4-23
+["4-23",2,"정부는 [[정치적·법률적|정치·법률적|정치법률적|정치적법률적]] 환경요인의 연장선이다.","Chính phủ là phần nối dài của yếu tố môi trường chính trị – pháp luật.","Slide 40; nhưng 정부 thuộc 업무환경."],
+["4-23",3,"공해방지법률이 오래전부터 있었더라도 올해 정부가 단속을 강화하면 기업이 느끼는 [[체감지수|체감 지수]]가 달라지는데, 이는 법률을 시행하는 정부의 [[의지]]에 따라 달라지기 때문이다.","Dù luật chống ô nhiễm có từ lâu, nếu năm nay chính phủ siết kiểm tra thì chỉ số cảm nhận của doanh nghiệp thay đổi, vì nó phụ thuộc vào ý chí thực thi của chính phủ.","Từ khóa 체감지수 và 의지 (slide 40)."],
+// 4-24
+["4-24",2,"주주는 [[전문경영자|전문경영인|전문 경영자]]가 기업의 소유주인 주주들을 위하여 경영을 하도록 유도하거나 끊임없이 [[감시]]한다.","Cổ đông khuyến khích hoặc liên tục giám sát nhà quản lý chuyên nghiệp để họ điều hành vì lợi ích của cổ đông – chủ sở hữu.","Slide 42: 유도 + 감시 (liên quan vấn đề đại diện)."],
+["4-24",3,"사외이사제도와 외부회계감사제도는 전문경영자를 [[감시]]하기 위한 제도이고, 성과급과 [[스톡옵션|스톡 옵션|stock option]]은 전문경영자에게 동기를 부여하기 위한 제도이다.","Giám đốc độc lập và kiểm toán bên ngoài là chế độ giám sát nhà quản lý chuyên nghiệp; thưởng theo thành tích và quyền chọn cổ phiếu là chế độ tạo động lực.","Phân nhóm GIÁM SÁT vs ĐỘNG LỰC — câu O/X hay đảo."],
+// 4-25
+["4-25",1,"[[종업원]]의 경쟁력이 곧 기업의 경쟁력으로 직결된다.","Năng lực cạnh tranh của nhân viên gắn trực tiếp với năng lực cạnh tranh của doanh nghiệp.","Slide 42."],
+["4-25",2,"종업원의 동기부여를 위해 우리사주제도, [[성과분배제도|성과 분배 제도|성과분배]], [[경영참여제도|경영 참여 제도|경영참여]]를 도입한다.","Để tạo động lực cho nhân viên, doanh nghiệp áp dụng chế độ cổ phần nhân viên, chế độ chia sẻ thành quả, chế độ tham gia quản lý.","3 chế độ động lực cho 종업원.","u"],
+["4-25",2,"노동조합은 조합원의 [[권익보호|권익 보호|권익]], 적정한 임금 및 [[고용의 안정성|고용 안정성|고용안정성|고용안정|고용 안정]] 확보를 추구한다.","Công đoàn theo đuổi việc bảo vệ quyền lợi của đoàn viên, đảm bảo tiền lương thích đáng và tính ổn định việc làm.","3 mục tiêu của 노동조합."],
+["4-25",3,"주가가 8만 원일 때 직원에게 자사 주식을 6만 원에 살 수 있게 해 주는 제도는 [[우리사주제도|우리사주|우리사주 제도]]로, 경영자에게 주는 스톡옵션과 달리 [[종업원]]의 동기부여를 위한 제도이다.","Chế độ cho nhân viên mua cổ phiếu công ty giá 60.000 won khi giá thị trường 80.000 won là chế độ cổ phần nhân viên – khác với quyền chọn cổ phiếu cho nhà quản lý, đây là chế độ tạo động lực cho nhân viên.","Phân biệt 우리사주 (nhân viên) ≠ 스톡옵션 (nhà quản lý); ví dụ STX của giáo sư."],
+// 4-26
+["4-26",2,"경영자는 기업의 경영활동을 [[지휘]]하는 사람으로, 경영목표 달성 여부의 [[중심]]이다.","Nhà quản lý là người chỉ huy hoạt động kinh doanh, là trung tâm của việc đạt hay không đạt mục tiêu.","Định nghĩa slide 43."],
+["4-26",3,"'명장 밑에 약졸 없다'는 말처럼, 내부환경 중 [[경영자|최고경영자|CEO]]의 철학과 역량은 조직 전체가 나아갈 방향을 결정한다.","Như câu 'dưới tay tướng giỏi không có lính hèn', triết lý và năng lực của nhà quản lý (môi trường bên trong) quyết định hướng đi của cả tổ chức.","Ví dụ của giáo sư về vai trò 경영자."],
+// 4-27
+["4-27",1,"[[조직문화|조직 문화|기업문화]]란 조직구성원들이 공유하는 가치관이나 신념, 사고방식을 말한다.","Văn hóa tổ chức là giá trị quan, niềm tin, cách suy nghĩ mà các thành viên tổ chức cùng chia sẻ.","Định nghĩa slide 44."],
+["4-27",2,"조직문화는 조직구성원들이 [[공유]]하는 가치관이나 신념, 사고방식으로, 구성원들의 머릿속에 존재하면서 [[과업수행행동|과업 수행 행동|과업수행]]을 지배하기 때문에 목적달성에 적지 않은 영향을 미친다.","Văn hóa tổ chức là giá trị, niềm tin, cách nghĩ được chia sẻ; nó tồn tại trong đầu thành viên và chi phối hành vi thực hiện công việc nên ảnh hưởng không nhỏ đến việc đạt mục tiêu.","Từ khóa 공유 và 과업수행행동 (slide 44)."],
+["4-27",2,"기업문화의 형성은 [[어려운]] 일이며, 문화는 [[동류집단|동류 집단]]별로 형성되는 경향이 있다.","Hình thành văn hóa doanh nghiệp là việc khó, và văn hóa có xu hướng hình thành theo nhóm đồng loại.","Bẫy: '조직문화는 쉽게 형성된다' là SAI."],
+["4-27",3,"IT 기업은 티셔츠 차림으로 간단하게 발표하고 자동차 회사는 정장 차림으로 격식 있게 발표하는 것처럼, 조직문화는 [[동류집단|동류 집단]]별로 형성되는 경향이 있으며, 이는 [[내부환경|내부 환경]]의 구성요소이다.","Như công ty IT thuyết trình áo thun, slide đơn giản còn hãng ô tô mặc vest trang trọng, văn hóa tổ chức hình thành theo nhóm đồng loại và là thành phần của môi trường bên trong.","Ví dụ slide 44 + phân loại 내부환경."],
+// 4-28
+["4-28",1,"캐롤의 CSR 피라미드에서 가장 아래에 있으며 가장 기본이 되는 책임은 [[경제적]] 책임이다.","Trong tháp CSR của Carroll, trách nhiệm nằm dưới cùng và cơ bản nhất là trách nhiệm kinh tế.","Bẫy: 'tầng dưới cùng là 자선적' là SAI."],
+["4-28",2,"캐롤의 CSR 피라미드는 아래에서부터 경제적 책임, [[법적]] 책임, [[윤리적]] 책임, 자선적 책임의 순서로 구성된다.","Tháp CSR của Carroll từ dưới lên: kinh tế, pháp lý, đạo đức, từ thiện.","Thứ tự 4 tầng (그림 4-6)."],
+["4-28",2,"경제적 책임과 법적 책임은 사회가 [[요구]]하는 책임이고, 윤리적 책임과 자선적 책임은 사회가 [[기대]]하는 책임이다.","Trách nhiệm kinh tế và pháp lý là trách nhiệm xã hội đòi hỏi; trách nhiệm đạo đức và từ thiện là trách nhiệm xã hội kỳ vọng.","Cặp 요구 / 기대 — bẫy O/X hay gặp nhất của Carroll."],
+["4-28",3,"한 식품회사가 법적 의무가 없는데도 결함이 의심되는 제품을 자진 회수했다면 이는 [[윤리적]] 책임에 해당하며, 이 책임은 사회가 [[기대]]하는 책임이다.","Hãng thực phẩm tự thu hồi sản phẩm nghi lỗi dù luật không bắt buộc: đó là trách nhiệm đạo đức, là trách nhiệm xã hội kỳ vọng.","Phân biệt 법적 (luật bắt) và 윤리적 (đúng dù luật không bắt)."],
+["4-28",3,"은행 직원들이 겨울철 독거노인에게 연탄을 배달하는 봉사활동은 피라미드의 가장 위에 있는 [[자선적|박애적]] 책임에 해당한다.","Nhân viên ngân hàng giao than sưởi cho người già neo đơn mùa đông là trách nhiệm từ thiện – tầng trên cùng của tháp.","Ví dụ giáo sư cho tầng 자선적."],
+// 4-29
+["4-29",1,"기업의 사회적 책임이 요구되는 이유는 상호의존성 증대, 불완전시장, 기업영향력 증대, [[외부불경제|외부 불경제]]이다.","Lý do doanh nghiệp được yêu cầu có trách nhiệm xã hội: phụ thuộc lẫn nhau tăng, thị trường không hoàn hảo, ảnh hưởng của doanh nghiệp tăng, ngoại ứng tiêu cực.","4 lý do của 그림 4-7. Lý do là 외부'불'경제, không phải 외부경제."],
+["4-29",2,"사회적 책임이 요구되는 이유 중 [[불완전시장|불완전 시장]]은 소수의 공급자와 [[다수]]의 소비자로 이루어진 시장을 말한다.","Trong các lý do CSR, thị trường không hoàn hảo là thị trường có ít người bán và nhiều người tiêu dùng.","불완전시장 = ÍT người bán, NHIỀU người mua."],
+["4-29",2,"사회가 전문화되면서 모든 주체가 서로에게 기대게 된 것은 [[상호의존성|상호 의존성]] 증대이고, 거대기업이 소비자와 정부에까지 큰 힘을 갖게 된 것은 [[기업영향력|기업 영향력]] 증대이다.","Xã hội chuyên môn hóa khiến các bên phụ thuộc nhau là 'gia tăng phụ thuộc lẫn nhau'; tập đoàn lớn có quyền lực với cả người tiêu dùng và chính phủ là 'gia tăng ảnh hưởng doanh nghiệp'.","Hai lý do còn lại của 그림 4-7."],
+["4-29",3,"분유 시장에 소수의 대기업만 있고 다수의 부모들은 실제 성분 정보를 알기 어렵다면, 이는 사회적 책임이 요구되는 이유 중 [[불완전시장|불완전 시장]]에 해당한다.","Thị trường sữa bột chỉ có vài hãng lớn, còn đông đảo phụ huynh khó biết thành phần thật: đây là lý do 'thị trường không hoàn hảo'.","Nhận diện 불완전시장 trong tình huống."],
+// 4-30
+["4-30",1,"경제활동이 아무런 대가 없이 제3자에게 이익을 주거나 손해를 끼치는 경우를 [[외부효과|외부 효과|외부성]]라고 한다.","Trường hợp hoạt động kinh tế đem lại lợi ích hoặc gây thiệt hại cho bên thứ ba mà không có sự đền bù gọi là ngoại ứng.","Định nghĩa giáo sư giảng thêm ngoài slide."],
+["4-30",2,"외부효과란 경제활동이 아무런 [[대가]] 없이 [[제3자|제 3자|제삼자]]에게 이익을 주거나 손해를 끼치는 경우를 말한다.","Ngoại ứng là trường hợp hoạt động kinh tế đem lại lợi ích hay thiệt hại cho bên thứ ba mà không có đền bù.","Hai từ khóa giáo sư nhấn mạnh: 아무런 대가 없이, 제3자."],
+["4-30",2,"외부효과 중 제3자에게 이로운 것은 [[외부경제|외부 경제]], 해로운 것은 [[외부불경제|외부 불경제]]라고 한다.","Ngoại ứng có lợi cho bên thứ ba gọi là ngoại ứng tích cực (외부경제), có hại gọi là ngoại ứng tiêu cực (외부불경제).","Cặp khái niệm dễ đảo."],
+["4-30",3,"대학이 인재를 양성하여 사회에 이익을 주는 것은 [[외부경제|외부 경제]]의 예이고, 공장이 주거지역에 매연을 배출하는 것은 [[외부불경제|외부 불경제]]의 예이다.","Trường đại học đào tạo nhân tài đem lợi cho xã hội là ví dụ ngoại ứng tích cực; nhà máy xả khói vào khu dân cư là ví dụ ngoại ứng tiêu cực.","Ví dụ của giáo sư — câu O/X hay đảo."],
+// 4-31
+["4-31",2,"CSR 범위 논의의 접근방법에는 [[고전적]] 견해와 [[사회경제학적|사회 경제학적]] 견해가 있다.","Có hai cách tiếp cận khi bàn về phạm vi CSR: quan điểm cổ điển và quan điểm kinh tế – xã hội.","Tên hai quan điểm (slide 50)."],
+["4-31",2,"CSR의 범위는 경제체제, 정부의 정책, 산업구조 등에 따라 다르며, [[시장실패|시장 실패]]의 비용이 커질수록, 기업의 [[영향력]]이 커질수록 사회적 책임에 대한 요구는 더 커질 것이다.","Phạm vi CSR khác nhau tùy thể chế kinh tế, chính sách chính phủ, cơ cấu ngành...; chi phí thất bại thị trường càng lớn, ảnh hưởng doanh nghiệp càng lớn thì yêu cầu CSR càng tăng.","Điều kiện làm yêu cầu CSR TĂNG (slide 50)."],
+["4-31",3,"'우리는 1만 개의 일자리를 만들고 세금을 성실히 납부하는 것으로 사회적 책임을 다했다'는 CEO의 주장은 CSR 범위에 대한 [[고전적]] 견해에 해당하며, 슬라이드는 이 견해의 대표 인물로 [[밀턴 프리드먼|프리드먼|밀튼 프리드먼|friedman|milton friedman]]을 제시한다.","Câu 'chúng tôi tạo 10.000 việc làm, nộp thuế đầy đủ là đã làm tròn trách nhiệm xã hội' thuộc quan điểm cổ điển; slide đặt Milton Friedman làm đại diện.","Nhận diện quan điểm cổ điển trong tình huống."],
+// 4-32
+["4-32",2,"현실적으로 본 기업의 사회적 책임에는 기업의 [[유지]], 발전에 대한 책임과 기업의 [[이해관계자|이해 관계자]]에 대한 책임이 있다.","Trên thực tế, trách nhiệm xã hội gồm trách nhiệm duy trì, phát triển doanh nghiệp và trách nhiệm với các bên liên quan.","2 nội dung lớn của slide 52."],
+["4-32",2,"이해관계자에 대한 책임에는 소유주·주주에 대한 책임, [[종업원]]에 대한 책임, 소비자에 대한 책임, 지역사회 및 [[정부]]에 대한 책임이 포함된다.","Trách nhiệm với các bên liên quan gồm trách nhiệm với chủ sở hữu/cổ đông, nhân viên, người tiêu dùng, cộng đồng địa phương và chính phủ.","4 nhóm bên liên quan; 경쟁자 KHÔNG có trong danh sách."],
+["4-32",3,"맥도날드가 안전한 종이 포장재로 바꾸고 칼로리를 표시한 것은 이해관계자에 대한 책임 중 [[소비자]]에 대한 책임에 해당한다.","McDonald's đổi sang bao bì giấy an toàn và in lượng calo là trách nhiệm với người tiêu dùng.","Áp dụng 이해관계자 vào ví dụ."],
+// 4-33
+["4-33",1,"기업이 본업과 관련된 활동을 하면서 사회적으로 기여하는 것을 [[공유가치창출|공유 가치 창출|CSV|creating shared value]]이라고 한다.","Việc doanh nghiệp đóng góp cho xã hội thông qua hoạt động gắn với ngành nghề cốt lõi gọi là tạo giá trị chung (CSV).","Định nghĩa slide 53; giáo sư dặn tập trung CSR/CSV."],
+["4-33",2,"CSV는 기업이 [[본업]]과 관련된 활동을 하면서 사회적으로 기여하는 것으로, [[마이클 포터|포터|porter|michael porter]]와 마크 크라머가 제안하였다.","CSV là đóng góp xã hội bằng hoạt động gắn với ngành nghề cốt lõi, do Michael Porter và Mark Kramer đề xuất.","Từ khóa 본업 và người đề xuất."],
+["4-33",2,"CSV는 경제적 가치와 [[사회적 가치|사회적가치]]를 동시에 추구하며, 이를 위해서는 기업의 [[핵심역량|핵심 역량]]이 필요하다.","CSV đồng thời theo đuổi giá trị kinh tế và giá trị xã hội, và để làm được cần năng lực cốt lõi của doanh nghiệp.","Bẫy: 'CSV không cần 핵심역량, chỉ cần quyên góp' là SAI."],
+["4-33",3,"CJ가 베트남 농민에게 벼 재배 기술을 가르쳐 농민 소득을 높이고 햇반용 쌀을 안정적으로 확보한 것은 '물고기 잡는 방법을 가르쳐 주는 것'에 비유되는 [[CSV|공유가치창출|공유 가치 창출]]이고, 대표적 활동이 기부인 [[CSR|기업의 사회적 책임|사회적 책임]]은 '물고기를 주는 것'에 비유된다.","CJ dạy nông dân Việt Nam trồng lúa, tăng thu nhập cho họ và có gạo ổn định cho 햇반: đó là CSV – 'dạy cách câu cá'; còn CSR, tiêu biểu là quyên góp, được ví như 'cho cá'.","Phân biệt CSR / CSV bằng ẩn dụ của giáo sư."],
+["4-33",3,"CSR과 CSV를 합쳐 [[사회공헌활동|사회 공헌 활동|사회공헌]]이라고 하며, CJ대한통운의 실버택배처럼 본업을 활용하여 노인 일자리를 만드는 활동은 그중 [[CSV|공유가치창출|공유 가치 창출]]에 해당한다.","CSR và CSV gộp lại gọi là hoạt động đóng góp xã hội; dịch vụ giao hàng bạc (실버택배) của CJ대한통운 dùng chính ngành nghề để tạo việc làm cho người cao tuổi là CSV.","Tổng hợp quan hệ CSR + CSV = 사회공헌활동."]
+);
+
+// ===== CHƯƠNG 5. 계획수립 =====
+KU.push(
+["5-01",5,"5.1 계획수립의 의의","계획수립의 정의 (분석·평가·선택)",3,"계획수립:quá trình lập kế hoạch (planning);분석:phân tích;평가:đánh giá;선택:lựa chọn;행동계획:kế hoạch hành động;체계적:có hệ thống"],
+["5-02",5,"5.1 계획수립의 의의","계획 (계획수립의 결과물)",3,"계획:kế hoạch (plan);결과물:kết quả, sản phẩm;과정:quá trình"],
+["5-03",5,"5.1 계획수립의 의의","성공적인 목표의 조건",2,"구체적:cụ thể;측정가능:đo lường được (수치화);기간 명시:ghi rõ thời hạn;달성 가능:khả thi"],
+["5-04",5,"5.2 계획수립이 제공하는 이점","계획수립이 제공하는 6가지 이점",3,"방향 제시:chỉ ra phương hướng;중복 방지:tránh trùng lặp;집중도 제고:nâng cao tập trung;유연성 향상:tăng linh hoạt;조정의 지원:hỗ trợ phối hợp;통제의 근거:căn cứ kiểm soát"],
+["5-05",5,"5.2 계획수립이 제공하는 이점","계획수립의 6단계 (보충)",1,"대안 열거:liệt kê phương án;전제조건:điều kiện tiền đề;최적 대안:phương án tối ưu;실행계획:kế hoạch thực hiện"],
+["5-06",5,"5.3 계층구조에 따른 계획의 유형","계획의 계층구조 (표 5-1)",3,"장기계획:kế hoạch dài hạn;중기계획:kế hoạch trung hạn;단기계획:kế hoạch ngắn hạn;최고경영자:quản lý cấp cao;중간관리자:quản lý cấp trung;하위관리자:quản lý cấp cơ sở"],
+["5-07",5,"5.3 계층구조에 따른 계획의 유형","전략적·전술적·운영계획의 내용",3,"전략적 계획:kế hoạch chiến lược;전술적 계획:kế hoạch chiến thuật;운영계획:kế hoạch tác nghiệp;조달과 배분:huy động và phân bổ;내부환경 의존적:phụ thuộc môi trường bên trong"],
+["5-08",5,"5.4 표준계획: 정책과 절차","표준계획 (반복 업무)",2,"표준계획:kế hoạch tiêu chuẩn;반복:lặp lại;일회성:tính một lần"],
+["5-09",5,"5.4 표준계획: 정책과 절차","정책 vs 절차(규칙)",2,"정책:chính sách;광범위한 가이드라인:hướng dẫn rộng;절차/규칙:thủ tục/quy tắc;세세하게 규정:quy định chi tiết"],
+["5-10",5,"5.5 예산과 프로젝트 스케줄","예산",2,"예산:ngân sách;제한적인 자원:nguồn lực hạn chế;배분:phân bổ;강력한 도구:công cụ mạnh"],
+["5-11",5,"5.5 예산과 프로젝트 스케줄","프로젝트 스케줄",2,"프로젝트 스케줄:lịch dự án;특별한 과업:nhiệm vụ đặc biệt;자원 소요 내역:chi tiết nguồn lực cần dùng"],
+["5-12",5,"5.6 계획수립기법·예측법","계획수립기법의 분류 (그림 5-5)",3,"예측법:phương pháp dự báo;벤치마킹:benchmarking;참여적 계획수립법:lập kế hoạch có sự tham gia;외부조직:tổ chức bên ngoài;내부 구성원:thành viên nội bộ"],
+["5-13",5,"5.6 계획수립기법·예측법","예측법 (오차를 줄이는 것)",3,"예측:dự báo;오차:sai số;전문가:chuyên gia;예측자료:tài liệu dự báo;기관:cơ quan"],
+["5-14",5,"5.7 상황대응·시나리오 계획법","상황대응 계획법 (단기간)",3,"상황대응 계획법:kế hoạch ứng phó tình huống;단기간:ngắn hạn;당초 계획:kế hoạch ban đầu;대안:phương án"],
+["5-15",5,"5.7 상황대응·시나리오 계획법","시나리오 계획법 (장기간)",3,"시나리오 계획법:kế hoạch kịch bản;장기간:dài hạn;로열 더치 셸:Royal Dutch Shell"],
+["5-16",5,"5.8 벤치마킹","벤치마킹",3,"벤치마킹:benchmarking;외부적인 비교기준:tiêu chuẩn so sánh bên ngoài;성장:tăng trưởng;생산성:năng suất;제한이 없음:không giới hạn"],
+["5-17",5,"5.9 참여적 계획수립법","참여적 계획수립법 (장점·단점)",2,"참여적 계획수립법:lập kế hoạch có sự tham gia;정보의 양:lượng thông tin;창조성:tính sáng tạo;책임감:tinh thần trách nhiệm;시간 소요:tốn thời gian"],
+["5-18",5,"5.10 목표관리 (MBO)","목표관리 (MBO)의 정의",3,"목표관리(MBO):quản trị theo mục tiêu;감독자:người giám sát (cấp trên);부하직원:cấp dưới;일상적인 의사소통 과정:quá trình giao tiếp thường xuyên;KPI:chỉ số hiệu suất"],
+["5-19",5,"5.10 목표관리 (MBO)","목표의 네 가지 기준",3,"구체적:cụ thể;시간 명시:ghi rõ thời gian;도전가능:có tính thách thức (khả thi);측정가능:đo lường được"],
+["5-20",5,"5.10 목표관리 (MBO)","MBO의 문제점",3,"쉬운 목표:mục tiêu dễ;서류작업:công việc giấy tờ;본래 의무 망각:quên nghĩa vụ vốn có;단기간의 목표:mục tiêu ngắn hạn"]
+);
+
+QB.push(
+// 5-01
+["5-01",1,"조직의 목표를 달성하기 위하여 언제 어디서 어떤 일을 할 것인가를 결정하는 과정을 [[계획수립|계획 수립|planning|플래닝]]이라고 한다.","Quá trình quyết định khi nào, ở đâu, làm việc gì để đạt mục tiêu của tổ chức gọi là lập kế hoạch.","Định nghĩa nguyên văn slide 6."],
+["5-01",2,"계획수립은 미래에 예견되는 다양한 기회를 [[분석]]·평가·[[선택]]하는 과정이다.","Lập kế hoạch là quá trình phân tích, đánh giá và lựa chọn các cơ hội có thể thấy trước trong tương lai.","3 động từ 분석·평가·선택 là trọng tâm định nghĩa."],
+["5-01",2,"계획수립은 미래의 기회를 분석·평가·선택하여 조직의 목표를 달성할 수 있는 [[행동계획|행동 계획]]을 [[체계적]]으로 개발하는 것이다.","Lập kế hoạch là phát triển một cách có hệ thống kế hoạch hành động giúp tổ chức đạt mục tiêu, thông qua phân tích – đánh giá – lựa chọn cơ hội tương lai.","Kết quả của quá trình: 행동계획, 체계적으로 개발 (slide 6)."],
+["5-01",3,"GS25 경영진이 세 차례 회의를 열어 매출을 분석하고 여러 판촉 방안을 비교·선택한 활동은 [[계획수립|계획 수립]]이고, 그 결과 승인된 '12월 판촉 계획서'는 [[계획]]이다.","Ban quản lý GS25 họp 3 buổi phân tích doanh số, so sánh và chọn phương án khuyến mãi là lập kế hoạch; bản kế hoạch tháng 12 được duyệt là kế hoạch.","Phân biệt quá trình (계획수립) và kết quả (계획) trong tình huống."],
+// 5-02
+["5-02",1,"[[계획|plan]]은 계획수립(planning) 활동의 결과물이다.","Kế hoạch là kết quả của hoạt động lập kế hoạch.","Định nghĩa slide 6."],
+["5-02",2,"교수님은 '계획수립과 계획은 다르다'고 강조했는데, 계획수립은 [[과정]]이고 계획은 그 [[결과물|결과]]이다.","Giáo sư nhấn mạnh 'lập kế hoạch và kế hoạch là khác nhau': lập kế hoạch là quá trình, kế hoạch là kết quả của nó.","Bẫy đảo: '계획은 과정, 계획수립은 결과물' là SAI."],
+["5-02",2,"관리과정 '계획 → 조직 → 지휘 → 통제' 중 첫 단계인 [[계획수립|계획 수립|계획]]은 관리 활동의 기초가 된다.","Lập kế hoạch là bước đầu tiên trong quá trình quản trị 'kế hoạch → tổ chức → chỉ huy → kiểm soát' và là nền tảng của hoạt động quản trị.","Vị trí của 계획수립 trong quá trình quản trị (Plan–Do–See)."],
+// 5-03
+["5-03",2,"교수님이 제시한 성공적인 목표의 조건은 구체적일 것, [[측정가능|측정 가능|수치화]]할 것, 기간을 명시할 것, [[달성 가능|달성가능]]할 것이다.","Điều kiện của mục tiêu thành công mà giáo sư đưa ra: cụ thể, đo lường được, ghi rõ thời hạn, khả thi.","Slide có 3 điều kiện, giáo sư thêm '달성 가능'; 측정가능 = 수치화."],
+["5-03",3,"'올해는 한국어를 더 열심히 하자'는 목표는 수치로 [[측정]]할 수 없고 [[기간|기한|시간]]이 명시되어 있지 않으므로 성공적인 목표가 아니다.","Mục tiêu 'năm nay học tiếng Hàn chăm hơn' không đo được bằng con số và không ghi rõ thời hạn nên không phải mục tiêu tốt.","Áp dụng điều kiện vào ví dụ."],
+// 5-04
+["5-04",1,"계획수립은 나침반처럼 조직에 [[방향]]을 제시하고 행동의 지침이 된다.","Lập kế hoạch như la bàn: chỉ phương hướng cho tổ chức và là kim chỉ nam cho hành động.","Lợi ích đầu tiên trong 그림 5-2; giáo sư ví với 나침판."],
+["5-04",2,"계획수립이 제공하는 이점에는 방향 제시·행동의 지침, [[중복]] 방지, 집중도 제고·유연성 향상, 조정의 지원, 시간관리에 도움, [[통제]]의 근거가 있다.","Lợi ích của lập kế hoạch: chỉ hướng – kim chỉ nam hành động, tránh trùng lặp, tăng tập trung – tăng linh hoạt, hỗ trợ phối hợp, giúp quản lý thời gian, làm căn cứ kiểm soát.","Kể đủ 6 lợi ích (slide 9)."],
+["5-04",2,"계획수립은 집중도를 제고하고 [[유연성]]을 향상시키며, 여러 부서 간 [[조정]]을 지원한다.","Lập kế hoạch nâng cao mức tập trung, tăng tính linh hoạt và hỗ trợ phối hợp giữa các bộ phận.","Bẫy: 'kế hoạch làm giảm linh hoạt' là SAI — slide ghi 유연성 향상."],
+["5-04",3,"월말에 CU 점장이 실제 매출을 계획과 비교하여 직원을 평가했다면, 이는 계획수립의 이점 중 [[통제]]의 근거에 해당한다.","Cuối tháng, quản lý CU so doanh thu thực tế với kế hoạch để đánh giá nhân viên: đó là lợi ích 'căn cứ kiểm soát'.","Nhận diện lợi ích trong tình huống."],
+["5-04",3,"교수님은 '방향 제시, 행동의 지침'에 결과 지향, [[우선순위]]에 기초한 행동, 이익 지향, [[변화]] 지향이 포함된다고 설명했다.","Giáo sư giải thích 'chỉ hướng, kim chỉ nam hành động' gồm: hướng đến kết quả, hành động dựa trên thứ tự ưu tiên, hướng đến lợi nhuận, hướng đến thay đổi.","4 ý của 방향 제시 (giảng)."],
+// 5-05
+["5-05",2,"계획수립 과정은 목표 제시 → 대안 열거 → 각 대안의 [[전제조건|전제 조건]] 분석 → 최적 대안 선택 → [[실행계획|실행 계획]] 수립 → 실행의 순서로 진행된다.","Quá trình lập kế hoạch: đặt mục tiêu → liệt kê phương án → phân tích điều kiện tiền đề của từng phương án → chọn phương án tối ưu → lập kế hoạch thực hiện → thực hiện.","6 bước (bổ sung); bước 3 giáo sư cho là quan trọng nhất."],
+// 5-06
+["5-06",1,"3년 이상의 장기계획으로 최고경영자가 수립하는 계획은 [[전략적 계획|전략적계획|전략계획]]이다.","Kế hoạch dài hạn từ 3 năm trở lên do quản lý cấp cao lập là kế hoạch chiến lược.","표 5-1."],
+["5-06",2,"중기계획은 [[전술적 계획|전술적계획|전술계획]]으로 1~3년의 기간을 다루며, [[중간관리자|중간 관리자|중간경영자|중간경영층]]가 수립한다.","Kế hoạch trung hạn là kế hoạch chiến thuật, kéo dài 1–3 năm, do quản lý cấp trung lập.","Bẫy ghép sai số năm – cấp quản lý."],
+["5-06",2,"단기계획은 [[운영계획|운영 계획]]으로 1년 이하의 기간을 다루며, [[하위관리자|하위 관리자|하위경영자|일선관리자|하위경영층]]가 수립한다.","Kế hoạch ngắn hạn là kế hoạch tác nghiệp, dưới 1 năm, do quản lý cấp cơ sở lập.","Tầng thấp nhất của 표 5-1."],
+["5-06",3,"CU에서 CEO가 5년 안에 베트남 진출을 결정한 것은 [[전략적 계획|전략적계획|전략계획]], 지역본부장이 2년 동안 매장 100개를 여는 계획은 [[전술적 계획|전술적계획|전술계획]]에 해당한다.","CEO của CU quyết định tiến vào Việt Nam trong 5 năm là kế hoạch chiến lược; giám đốc khu vực lập kế hoạch 2 năm mở 100 cửa hàng là kế hoạch chiến thuật.","Áp dụng 표 5-1 vào tình huống."],
+["5-06",3,"운영계획 아래에서 반복적인 업무에는 [[표준계획|표준 계획]]을, 비반복적인 업무에는 예산이나 [[프로젝트 스케줄|프로젝트스케줄|프로젝트 일정]]을 사용한다.","Dưới kế hoạch tác nghiệp, công việc lặp lại dùng kế hoạch tiêu chuẩn, còn công việc không lặp lại dùng ngân sách hoặc lịch dự án.","Tầng dưới cùng của 그림 5-4."],
+// 5-07
+["5-07",2,"전략적 계획에서 최고경영자는 조직목표 설정, 자원의 [[조달]]과 [[배분]], 수행방안 결정을 한다.","Trong kế hoạch chiến lược, quản lý cấp cao đặt mục tiêu tổ chức, huy động và phân bổ nguồn lực, quyết định cách thực hiện.","Vai trò của CEO (slide 14)."],
+["5-07",2,"전술적 계획은 구체적, 중기적이며 [[내부환경|내부 환경]] 의존적이다.","Kế hoạch chiến thuật mang tính cụ thể, trung hạn và phụ thuộc vào môi trường bên trong.","Bẫy: '외부환경 의존적' là SAI."],
+["5-07",2,"운영계획은 조직이 실제로 활동하는 데 필요한 계획으로 생산계획, [[재무계획|재무 계획]], 마케팅계획, [[인적자원계획|인적자원 계획|인사계획]]이 있다.","Kế hoạch tác nghiệp là kế hoạch cần cho hoạt động thực tế, gồm kế hoạch sản xuất, tài chính, marketing, nhân sự.","4 loại 운영계획 (slide 15).","u"],
+["5-07",3,"롯데가 대형마트 체인을 인수합병(M&A)하기로 한 결정은 전략의 세 수준 중 [[기업]] 수준 전략에 해당하며, 가격처럼 가장 쉽게 바꿀 수 있는 것은 [[제품/브랜드|제품|브랜드|제품·브랜드]] 수준 전략이다.","Lotte quyết định M&A chuỗi siêu thị là chiến lược cấp doanh nghiệp; còn giá cả – thứ dễ thay đổi nhất – thuộc chiến lược cấp sản phẩm/thương hiệu.","3 cấp chiến lược theo giảng: 기업 – 사업부 – 제품/브랜드."],
+// 5-08
+["5-08",2,"조직에서는 표준화된 계획을 설정해 놓고 [[반복]]해서 업무를 수행할 때 이를 기초로 하는데, 이를 [[표준계획|표준 계획]]이라고 한다.","Tổ chức đặt sẵn kế hoạch chuẩn hóa và dựa vào đó khi thực hiện công việc lặp đi lặp lại; đó là kế hoạch tiêu chuẩn.","Định nghĩa slide 16."],
+["5-08",3,"매일 반복되는 매장 개점 업무에는 표준계획을 활용하지만, 예산처럼 [[일회성|일회적]]을 갖는 계획은 표준계획이 아니라 [[비반복적|비반복]]인 업무를 위한 계획이다.","Công việc mở cửa hàng lặp lại hằng ngày dùng kế hoạch tiêu chuẩn, còn kế hoạch có tính một lần như ngân sách là kế hoạch cho công việc không lặp lại.","Phân biệt 표준계획 (lặp lại) vs 예산/스케줄 (một lần)."],
+// 5-09
+["5-09",2,"[[정책]]은 특정한 상황에서 의사결정과 행동의 [[광범위한|광범위]] 가이드라인이 되는 표준계획이다.","Chính sách là kế hoạch tiêu chuẩn đóng vai trò hướng dẫn rộng cho việc ra quyết định và hành động trong tình huống nhất định.","정책 → 광범위 (slide 16)."],
+["5-09",2,"[[절차]] 또는 규칙은 특정한 상황에서 어떤 행동을 해야 하는지를 [[세세하게|세세히|자세하게|상세하게]] 규정한 것이다.","Thủ tục hay quy tắc quy định chi tiết phải hành động thế nào trong tình huống nhất định.","절차 → 세세 (slide 16)."],
+["5-09",3,"스타벅스의 '공정하게 채용하고 서비스 경험을 우대한다'는 원칙은 [[정책]]이고, '영수증 확인 → 스티커 확인 → 시스템 입력 → 교환'의 단계는 [[절차|규칙]]이다.","Nguyên tắc tuyển dụng 'công bằng, ưu tiên kinh nghiệm phục vụ' của Starbucks là chính sách; các bước 'kiểm tra hóa đơn → tem → nhập hệ thống → đổi hàng' là thủ tục.","Phân biệt 정책 / 절차 trong tình huống."],
+// 5-10
+["5-10",2,"[[예산]]은 제한적인 자원을 서로 사용하려고 하는 여러 부서 간에 적절히 배분해 주는 [[강력한]] 도구이다.","Ngân sách là công cụ mạnh để phân bổ thích hợp nguồn lực hạn chế giữa nhiều bộ phận cùng muốn dùng.","Định nghĩa slide 17."],
+["5-10",3,"현대자동차가 R&D 자금 1,000억 원을 전기차 부서와 엔진 부서에 나누어 배분하는 것은 [[예산]]의 예이며, 이는 반복 업무용 표준계획이 아니라 [[일회성|일회적]]을 갖는 계획이다.","Hyundai chia 100 tỷ won R&D cho bộ phận xe điện và bộ phận động cơ là ví dụ ngân sách – kế hoạch có tính một lần, không phải kế hoạch tiêu chuẩn.","Bẫy: '예산은 표준계획' là SAI."],
+// 5-11
+["5-11",2,"[[프로젝트 스케줄|프로젝트스케줄|프로젝트 일정]]은 특별한 과업 성취를 목적으로 수립되는 [[일회성|일회적]] 계획이다.","Lịch dự án là kế hoạch một lần lập ra nhằm hoàn thành một nhiệm vụ đặc biệt.","Định nghĩa slide 17."],
+["5-11",3,"세븐일레븐 신규 매장 오픈을 위해 구체적인 목표, 수행해야 할 활동의 내용과 [[시기]], [[자원]] 소요 내역 등을 담은 일회성 계획은 프로젝트 스케줄이다.","Kế hoạch một lần cho việc khai trương cửa hàng 7-Eleven mới, gồm mục tiêu cụ thể, nội dung và thời điểm các hoạt động, chi tiết nguồn lực cần dùng, là lịch dự án.","Thành phần của 프로젝트 스케줄."],
+// 5-12
+["5-12",1,"외부조직을 기반으로 하는 계획수립기법은 [[벤치마킹|benchmarking]]이다.","Kỹ thuật lập kế hoạch dựa trên tổ chức bên ngoài là benchmarking.","Bẫy: benchmarking KHÔNG thuộc 예측법."],
+["5-12",2,"계획수립기법은 예측을 기반으로 하는 [[예측법]], 외부조직을 기반으로 하는 벤치마킹, 내부 구성원을 기반으로 하는 [[참여적 계획수립법|참여적계획수립법|참여적 계획수립]]으로 분류된다.","Kỹ thuật lập kế hoạch chia thành: phương pháp dự báo (dựa trên dự báo), benchmarking (dựa trên tổ chức bên ngoài), lập kế hoạch có sự tham gia (dựa trên thành viên nội bộ).","Ghép 3 nền tảng – 3 kỹ thuật (그림 5-5)."],
+["5-12",3,"예측법에는 AI를 이용한 예측과 계획수립, [[상황대응 계획법|상황대응계획법|상황대응]], [[시나리오 계획법|시나리오계획법|시나리오]]이 포함된다.","Phương pháp dự báo gồm: dự báo và lập kế hoạch bằng AI, kế hoạch ứng phó tình huống, kế hoạch kịch bản.","3 kỹ thuật con của 예측법.","u"],
+// 5-13
+["5-13",1,"교수님에 따르면 예측은 정답을 맞추는 것이 아니라 [[오차]]를 줄이는 것이다.","Theo giáo sư, dự báo không phải là đoán đúng đáp án mà là giảm sai số.","Bẫy: 'mục đích của dự báo là đoán đúng' là SAI."],
+["5-13",2,"예측법에서 경영자 또는 관련자는 [[전문가]]들의 예측, 공표된 각종 예측자료, 각종 [[기관]]의 예측을 바탕으로 계획을 수립한다.","Trong phương pháp dự báo, nhà quản lý dựa vào dự báo của chuyên gia, tài liệu dự báo đã công bố và dự báo của các cơ quan để lập kế hoạch.","3 nguồn dự báo (그림 5-6)."],
+["5-13",3,"GS25가 여름 아이스크림 매출을 예측하기 위해 기상청 예보, 유통 전문가 의견, 협회 자료를 함께 참고하는 이유는 근거가 많을수록 [[오차]]가 줄어들기 때문이며, 이 계획수립기법은 [[예측법]]에 해당한다.","GS25 tham khảo dự báo thời tiết, ý kiến chuyên gia bán lẻ và số liệu hiệp hội để dự báo doanh số kem vì càng nhiều căn cứ thì sai số càng nhỏ; kỹ thuật này là phương pháp dự báo.","Áp dụng mục đích của dự báo vào tình huống."],
+// 5-14
+["5-14",1,"[[상황대응 계획법|상황대응계획법|상황대응|contingency planning]]은 환경변화로 당초 계획이 부적절해졌을 때 새로운 환경에 대응할 수 있는 대안을 찾아 행동을 수정하는 과정이다.","Kế hoạch ứng phó tình huống là quá trình tìm phương án mới và sửa hành động khi kế hoạch ban đầu không còn phù hợp do môi trường thay đổi.","Định nghĩa slide 23."],
+["5-14",2,"상황대응 계획법은 [[단기간|단기]] 예측기법으로, 환경변화로 인하여 [[당초 계획|당초계획|원래 계획|기존 계획]]이 부적절한 것으로 판단될 때 행동을 수정하는 과정이다.","Kế hoạch ứng phó tình huống là kỹ thuật dự báo ngắn hạn, sửa hành động khi thấy kế hoạch ban đầu không phù hợp do môi trường thay đổi.","Bẫy: '장기간 예측기법' là SAI."],
+["5-14",3,"코로나19가 발생하자 항공사가 신규 노선 계획을 취소하고 여객기를 화물 운송에 투입했다면, 이는 [[단기간|단기]] 예측기법인 [[상황대응 계획법|상황대응계획법|상황대응]]의 예이다.","COVID bùng phát, hãng hàng không hủy kế hoạch mở đường bay và chuyển máy bay chở khách sang chở hàng: ví dụ kế hoạch ứng phó tình huống (ngắn hạn).","Nhận diện trong tình huống: sửa SAU khi môi trường đổi."],
+// 5-15
+["5-15",1,"[[시나리오 계획법|시나리오계획법|시나리오|scenario planning]]은 미래에 전개될 여러 시나리오를 예측하고 각 시나리오에 대응되는 계획을 수립하는 것이다.","Kế hoạch kịch bản là dự liệu nhiều kịch bản có thể xảy ra và lập kế hoạch tương ứng cho từng kịch bản.","Định nghĩa slide 23."],
+["5-15",2,"시나리오 계획법은 [[장기간|장기]] 예측기법이며, 슬라이드에 제시된 대표 사례는 [[로열 더치 셸|로열더치셸|로열 더치 쉘|셸|쉘|shell|royal dutch shell]]이다.","Kế hoạch kịch bản là kỹ thuật dự báo dài hạn; ví dụ tiêu biểu trong slide là Royal Dutch Shell.","Ngắn hạn/dài hạn + ví dụ slide."],
+["5-15",3,"환경이 변한 뒤에 계획을 수정하는 상황대응 계획법과 달리, 항공사가 향후 5년간 유가 시나리오 세 가지에 맞춘 계획을 [[미리|사전에]] 세워 두는 것은 [[시나리오 계획법|시나리오계획법|시나리오]]에 해당한다.","Khác với kế hoạch ứng phó (sửa sau khi môi trường đổi), việc hãng bay lập sẵn kế hoạch cho 3 kịch bản giá dầu trong 5 năm là kế hoạch kịch bản.","Phân biệt chuẩn bị TRƯỚC (시나리오) và sửa SAU (상황대응)."],
+// 5-16
+["5-16",1,"현재의 성과를 비교하고 미래에 취할 수 있는 행동을 식별하는 데 외부적인 비교기준을 활용하여 도움을 받는 것을 [[벤치마킹|benchmarking]]이라고 한다.","Việc dùng tiêu chuẩn so sánh bên ngoài để so sánh thành quả hiện tại và nhận diện hành động có thể làm trong tương lai gọi là benchmarking.","Định nghĩa slide 25."],
+["5-16",2,"벤치마킹은 현재의 [[성과]]를 비교하고 미래에 취할 수 있는 행동을 식별하는 데 [[외부적인|외부적|외부]] 비교기준을 활용하는 것이다.","Benchmarking là dùng tiêu chuẩn so sánh bên ngoài để so sánh thành quả hiện tại và nhận diện hành động tương lai.","Từ khóa 외부적인 비교기준."],
+["5-16",2,"벤치마킹이 최근 큰 각광을 받는 이유는 이를 통해 [[성장]]은 69%, [[생산성]]은 45% 개선되었기 때문이다.","Benchmarking gần đây được chú ý vì nhờ nó tăng trưởng cải thiện 69%, năng suất cải thiện 45%.","Bẫy đảo số: 성장 69%, 생산성 45%."],
+["5-16",3,"삼성전자 임원이 작은 막걸리 양조장을 찾아가 장인정신을 배운 사례처럼, 벤치마킹 대상은 조직의 성격이나 [[크기|규모]], 내용범위, 전체적인 조직운영방식 모두 [[제한]]이 없다.","Như lãnh đạo Samsung đến xưởng makgeolli nhỏ học tinh thần nghệ nhân, đối tượng benchmarking không giới hạn về tính chất, quy mô, phạm vi nội dung hay cách vận hành tổ chức.","Bẫy: 'chỉ học công ty lớn' là SAI."],
+// 5-17
+["5-17",2,"[[참여적 계획수립법|참여적계획수립법|참여적 계획수립]]은 수립된 계획에 영향을 받고 또한 이를 수행해야 하는 사람들이 계획수립 과정에 참여하는 것이다.","Lập kế hoạch có sự tham gia là để những người chịu ảnh hưởng và phải thực hiện kế hoạch cùng tham gia vào quá trình lập kế hoạch.","Định nghĩa slide 26."],
+["5-17",2,"참여적 계획수립법은 다양한 계층의 사람들이 많이 참여하면 활용 가능한 [[정보]]의 양이 많아지고 [[창조성|창의성]]이 향상되는 장점이 있다.","Ưu điểm: nhiều người ở các cấp tham gia thì lượng thông tin dùng được tăng và tính sáng tạo được nâng cao.","2 ưu điểm (slide 26)."],
+["5-17",3,"CU가 가맹점주와 단골 고객까지 신제품 기획에 참여시켜 좋은 아이디어를 많이 얻었지만 3개월이나 걸렸다면, 이는 참여적 계획수립법의 단점인 [[시간]]이 많이 소요된다는 점을 보여 준다.","CU mời chủ nhượng quyền và khách quen góp ý sản phẩm mới, có nhiều ý hay nhưng mất 3 tháng: cho thấy nhược điểm tốn thời gian.","Nhược điểm là THỜI GIAN, không phải thiếu thông tin."],
+// 5-18
+["5-18",1,"감독자와 부하직원이 함께 목표를 설정하고 성취된 결과를 평가하는 일상적인 의사소통 과정을 [[목표관리|목표 관리|MBO|management by objectives]]라고 한다.","Quá trình giao tiếp thường xuyên trong đó cấp trên và cấp dưới cùng đặt mục tiêu và đánh giá kết quả đạt được gọi là quản trị theo mục tiêu (MBO).","Định nghĩa slide 31."],
+["5-18",2,"목표관리(MBO)는 감독자와 부하직원이 [[함께]] 목표를 설정하고 성취된 결과를 [[평가]]하는 일상적인 의사소통 과정이다.","MBO là quá trình giao tiếp thường xuyên, cấp trên và cấp dưới cùng đặt mục tiêu và cùng đánh giá kết quả.","Bẫy: 'cấp trên giao mục tiêu một chiều' là SAI."],
+["5-18",3,"MBO는 상급자가 일방적으로 목표를 부여하는 방식이 아니라 상급자와 하급자가 함께 목표를 정하는 일상적인 [[의사소통]] 과정이며, 교수님은 이것이 오늘날의 [[KPI]]와 비슷하고 연봉과 연결된다고 설명했다.","MBO không phải cấp trên áp đặt mục tiêu mà là quá trình giao tiếp thường xuyên để cùng đặt mục tiêu; giáo sư nói nó giống KPI ngày nay và gắn với lương năm.","Bản chất 의사소통 + liên hệ KPI (giảng)."],
+// 5-19
+["5-19",1,"MBO에서 목표를 세울 때의 네 가지 기준은 구체적일 것, 시간이 명시될 것, [[도전가능|도전 가능]]할 것, 측정가능할 것이다.","Bốn tiêu chuẩn đặt mục tiêu trong MBO: cụ thể, ghi rõ thời gian, có tính thách thức, đo lường được.","4 tiêu chuẩn (slide 33)."],
+["5-19",2,"MBO의 목표는 [[구체적]]일 것, [[시간]]이 명시될 것, 도전가능할 것, 측정가능할 것의 네 가지 기준을 충족해야 한다.","Mục tiêu MBO phải đáp ứng 4 tiêu chuẩn: cụ thể, ghi rõ thời gian, có tính thách thức, đo lường được.","Hai tiêu chuẩn còn lại."],
+["5-19",3,"'6월까지 앱 회원 수를 20% 늘린다'는 목표는 수치로 [[측정]]이 가능하고 [[시간|기간|기한]]이 명시되어 있어 MBO의 목표 기준을 충족한다.","Mục tiêu 'tăng 20% thành viên app trước tháng 6' đo được bằng con số và có ghi rõ thời gian nên đáp ứng tiêu chuẩn mục tiêu MBO.","Áp dụng tiêu chuẩn vào ví dụ."],
+// 5-20
+["5-20",1,"MBO의 문제점 중 하나는 [[쉬운]] 목표에 지나치게 많은 관심을 기울이는 것이다.","Một vấn đề của MBO là quá quan tâm đến mục tiêu dễ.","Vấn đề số 1 (slide 34)."],
+["5-20",2,"MBO의 문제점에는 쉬운 목표에 대한 과도한 관심, [[서류작업|서류 작업]]의 과도한 요구, 감독자의 본래 의무 망각, [[단기간|단기]]의 목표만을 지나치게 강조하는 것이 있다.","Các vấn đề của MBO: quá quan tâm mục tiêu dễ, đòi hỏi giấy tờ quá mức, cấp trên quên nghĩa vụ vốn có, quá nhấn mạnh mục tiêu ngắn hạn.","4 vấn đề; bẫy '장기간' là SAI."],
+["5-20",2,"감독자가 부하에게 자신이 생각하고 있는 목표 수준을 단순히 말하는 정도로 끝내는 것은 자신의 본래 [[의무]]를 [[망각]]하는 MBO의 문제점이다.","Cấp trên chỉ nói cho cấp dưới mức mục tiêu mình nghĩ rồi coi như xong là vấn đề 'quên nghĩa vụ vốn có' của MBO.","Vấn đề số 3 (slide 34)."],
+["5-20",3,"회사에 장기적으로 이익이 되는 프로젝트를 올해 평가에 반영되지 않는다는 이유로 아무도 맡지 않는 현상은 MBO의 문제점 중 [[단기간|단기]]의 목표만을 지나치게 강조하는 것에 해당한다.","Dự án có lợi lâu dài nhưng không ai nhận vì không tính vào đánh giá năm nay: đó là vấn đề quá nhấn mạnh mục tiêu ngắn hạn.","Ví dụ của giáo sư."],
+["5-20",3,"MBO가 연봉과 연결되자 직원이 '매출 10% 증가' 대신 'SNS 게시물 월 4건'처럼 달성이 확실한 목표를 고른다면, 이는 [[쉬운]] 목표에 지나치게 많은 관심을 기울이는 문제이며, 매일 업무일지를 쓰게 하는 것은 [[서류작업|서류 작업]]을 과도하게 요구하는 문제이다.","Khi MBO gắn với lương, nhân viên chọn mục tiêu chắc chắn đạt như '4 bài SNS/tháng' thay vì 'tăng 10% doanh số' là vấn đề mục tiêu dễ; bắt ghi nhật ký công việc hằng ngày là vấn đề giấy tờ quá mức.","Nhận diện 2 vấn đề trong tình huống."]
+);
+
+// ===== CHƯƠNG 8. 지휘 =====
+KU.push(
+["8-01",8,"8.1 지휘의 의의·구성요소","지휘의 정의",3,"지휘:chỉ huy (directing);조직구성원:thành viên tổ chức;활동방향:phương hướng hoạt động;제시:đưa ra, chỉ ra"],
+["8-02",8,"8.1 지휘의 의의·구성요소","지휘의 네 가지 구성요소 (그림 8-1)",3,"투입물:đầu vào;지휘과정:quá trình chỉ huy;팀/집단:đội/nhóm;리더십:lãnh đạo;동기부여:tạo động lực;의사소통:giao tiếp;산출물:đầu ra;경영성과:thành quả kinh doanh"],
+["8-03",8,"8.1 지휘의 의의·구성요소","리더 vs 관리자",2,"리더:người lãnh đạo;관리자:người quản lý;방향 제시:chỉ hướng;실행:thực thi"],
+["8-04",8,"8.2 리더십의 의의","리더십의 정의",3,"리더십:lãnh đạo;목표달성:đạt mục tiêu;영향:ảnh hưởng;과정:quá trình"],
+["8-05",8,"8.2 리더십 이론의 전개과정","특성이론 → 행위이론 → 상황이론",3,"특성이론:thuyết đặc điểm;행위이론:thuyết hành vi;상황이론:thuyết tình huống;공통적인 특성:đặc điểm chung;행동양식:kiểu hành vi"],
+["8-06",8,"8.3 리더십의 특성이론","E. Locke의 성공적인 리더의 특성",3,"추진력:sức thúc đẩy;자신감:tự tin;창조성:sáng tạo;인지능력:năng lực nhận thức;경영지식:kiến thức kinh doanh;유연성:linh hoạt;정직과 청렴:trung thực và liêm chính"],
+["8-07",8,"8.4 리더십의 행위이론","행위이론 (생산 vs 사람에 대한 관심)",3,"행위이론:thuyết hành vi;생산에 대한 관심:quan tâm đến sản xuất;사람에 대한 관심:quan tâm đến con người;리더십 유형:kiểu lãnh đạo"],
+["8-08",8,"8.4 리더십 격자이론","리더십 격자이론 (관리격자이론)",3,"관리격자이론:lý thuyết lưới quản trị;무관심형:kiểu thờ ơ [1,1];능력지향형:kiểu hướng năng lực/công việc [9,1];컨트리 클럽형:kiểu câu lạc bộ đồng quê [1,9];중간형:kiểu trung dung [5,5];팀형:kiểu đội [9,9]"],
+["8-09",8,"8.5 리더십의 상황이론 (보충)","피들러의 상황이론",2,"상황이론:thuyết tình huống;관계의 질:chất lượng quan hệ;과업의 구조화:mức cấu trúc hóa công việc;지위 권한:quyền lực vị trí;과업 중심:hướng công việc;관계 중심:hướng quan hệ"],
+["8-10",8,"8.6 동기부여의 의의","동기부여의 정의 (유도)",3,"동기부여:tạo động lực;유도:dẫn dắt;조종:thao túng"],
+["8-11",8,"8.6 동기부여 이론의 분류","내용이론 · 과정이론 · 강화이론",3,"내용이론:thuyết nội dung (cái gì);과정이론:thuyết quá trình (như thế nào);강화이론:thuyết củng cố (kết quả từ môi trường)"],
+["8-12",8,"8.7 동기부여의 내용이론","내용이론의 의미",2,"내용이론:thuyết nội dung;욕구:nhu cầu"],
+["8-13",8,"8.7 매슬로우의 욕구단계론","매슬로우의 욕구단계론",3,"생리적 욕구:nhu cầu sinh lý;안전 욕구:nhu cầu an toàn;소속 욕구:nhu cầu thuộc về;존경 욕구:nhu cầu được tôn trọng;자아실현 욕구:nhu cầu tự thể hiện;하위단계:bậc dưới;상위단계:bậc trên"],
+["8-14",8,"8.8 ERG·허츠버그·맥클리랜드 (보충)","알더퍼의 ERG 이론",2,"존재욕구:nhu cầu tồn tại;관계욕구:nhu cầu quan hệ;성장욕구:nhu cầu phát triển;동시 추구:theo đuổi đồng thời;퇴행:thoái lui"],
+["8-15",8,"8.8 ERG·허츠버그·맥클리랜드 (보충)","허츠버그의 2요인이론",2,"위생요인:yếu tố duy trì (vệ sinh);동기요인:yếu tố động viên;불만족:bất mãn"],
+["8-16",8,"8.8 ERG·허츠버그·맥클리랜드 (보충)","맥클리랜드의 학습된 욕구이론",1,"학습된 욕구:nhu cầu học được;친교 욕구:nhu cầu liên kết;권력 욕구:nhu cầu quyền lực;성취 욕구:nhu cầu thành tựu"],
+["8-17",8,"8.9 브룸의 기대이론","브룸의 기대이론 (동기의 강도)",3,"기대이론:thuyết kỳ vọng;동기의 강도:cường độ động cơ;인식가치:giá trị cảm nhận;실현 인식가능성:khả năng thực hiện được cảm nhận;과정이론:thuyết quá trình"],
+["8-18",8,"8.10 아담스의 공정성 이론 (보충)","아담스의 공정성 이론",2,"공정성:công bằng (ai làm nhiều được nhiều);형평성:bình quân (chia đều);비율:tỷ lệ;투입:công sức bỏ ra"],
+["8-19",8,"8.11 동기부여의 강화이론","강화이론의 의미",3,"강화이론:thuyết củng cố;환경적인 결과:kết quả từ môi trường;지속적 강화:củng cố liên tục;간헐적 강화:củng cố gián đoạn"],
+["8-20",8,"8.11 동기부여의 강화이론","네 가지 강화 전략 (그림 8-8)",3,"긍정적 강화:củng cố tích cực (적극적 강화);부정적 강화:củng cố tiêu cực (소극적 강화);처벌:trừng phạt;소멸:triệt tiêu;종속변수:biến phụ thuộc"],
+["8-21",8,"8.12 팀과 팀워크","팀 · 팀워크",2,"팀:đội (집단);팀워크:làm việc nhóm (과정);공동의 목표:mục tiêu chung;상호작용:tương tác"],
+["8-22",8,"8.12 팀과 팀워크","팀의 유용성 · 팀 내 역할",2,"팀의 유용성:lợi ích của đội;의사결정의 질:chất lượng quyết định;감독자:người giám sát;팀워크 촉진자:người thúc đẩy làm việc nhóm;참여자:người tham gia;코치:huấn luyện viên"],
+["8-23",8,"8.13 의사소통의 과정","의사소통의 정의",2,"의사소통:giao tiếp;의미:ý nghĩa;기호:ký hiệu"],
+["8-24",8,"8.13 의사소통의 과정","의사소통의 과정 (그림 8-10)",3,"송화자:người gửi;수화자:người nhận;기호화:mã hóa;메시지/채널:thông điệp/kênh;해석:giải mã;피드백:phản hồi;선택적 지각:nhận thức có chọn lọc"],
+["8-25",8,"8.14 효과적·효율적 의사소통","효과적 vs 효율적 의사소통",3,"효과적인 의사소통:giao tiếp hiệu quả (đúng ý);효율적인 의사소통:giao tiếp hiệu suất (chi phí thấp nhất);최소의 비용:chi phí tối thiểu;경청:lắng nghe"],
+["8-26",8,"8.14 효과적·효율적 의사소통","효과적인 의사소통의 실패요인",3,"의사소통 경로의 한계:giới hạn của kênh;구두전달:truyền đạt bằng lời;비언어적 신호:tín hiệu phi ngôn ngữ;물리적인 방해:cản trở vật lý;정보의 여과:lọc thông tin"]
+);
+
+QB.push(
+// 8-01
+["8-01",1,"[[지휘|directing]]란 조직의 목표를 달성하기 위하여 조직구성원들에게 적절한 활동방향을 제시하는 과정이다.","Chỉ huy là quá trình chỉ ra phương hướng hoạt động phù hợp cho thành viên tổ chức để đạt mục tiêu của tổ chức.","Định nghĩa slide 4."],
+["8-01",2,"지휘는 조직의 목표를 달성하기 위하여 [[조직구성원|조직 구성원|구성원]]들에게 적절한 [[활동방향|활동 방향]]을 제시하는 과정이다.","Chỉ huy là quá trình chỉ ra phương hướng hoạt động phù hợp cho các thành viên tổ chức để đạt mục tiêu.","Đối tượng (조직구성원) và nội dung (활동방향) của chỉ huy."],
+["8-01",3,"관리과정 '계획 → 조직 → [[지휘]] → [[통제]]'에서 세 번째 단계는 조직구성원들에게 적절한 활동방향을 제시하는 과정이다.","Trong quá trình quản trị 'kế hoạch → tổ chức → chỉ huy → kiểm soát', bước thứ ba là quá trình chỉ ra hướng hoạt động phù hợp cho thành viên.","Vị trí của 지휘 trong quá trình quản trị."],
+// 8-02
+["8-02",1,"지휘과정의 네 가지 구성요소는 팀/집단, 리더십, 동기부여, [[의사소통|커뮤니케이션]]이다.","Bốn yếu tố của quá trình chỉ huy là đội/nhóm, lãnh đạo, tạo động lực, giao tiếp.","Bẫy: thay 의사소통 bằng '통제' là SAI."],
+["8-02",2,"지휘의 구성요소에서 사람, 자본, 정보, 전략 등은 [[투입물|투입|input]]이고, 조직구성원들의 적절한 행동과 경영성과는 [[산출물|산출|output]]이다.","Trong mô hình chỉ huy, con người, vốn, thông tin, chiến lược là đầu vào; hành vi phù hợp của thành viên và thành quả kinh doanh là đầu ra.","Bẫy đảo đầu vào / đầu ra (그림 8-1)."],
+["8-02",2,"지휘과정은 [[팀|팀/집단|집단]], [[리더십]], 동기부여, 의사소통으로 구성된다.","Quá trình chỉ huy gồm đội/nhóm, lãnh đạo, tạo động lực, giao tiếp.","4 yếu tố của 지휘과정.","u"],
+["8-02",3,"스타벅스 신규 매장에서 바리스타 8명으로 팀을 꾸리고, 점장이 '3분 내 제공'이라는 방향을 제시하며, 만족도가 높은 근무조에 보상을 주고, 근무 시작 전 5분 회의를 하는 것은 각각 팀, 리더십, [[동기부여|동기 부여]], [[의사소통|커뮤니케이션]]에 해당한다.","Ở cửa hàng Starbucks mới: lập nhóm 8 barista, quản lý định hướng 'phục vụ trong 3 phút', thưởng ca có điểm hài lòng cao, họp 5 phút đầu ca — lần lượt là đội, lãnh đạo, tạo động lực, giao tiếp.","Nhận diện 4 yếu tố trong tình huống."],
+// 8-03
+["8-03",2,"교수님에 따르면 [[리더]]는 방향을 제시하고 동기를 부여하며 구성원을 세워 주는 사람이고, [[관리자|매니저|manager]]는 목표 달성을 위해 조직을 관리·실행하는 사람이다.","Theo giáo sư, leader là người chỉ hướng, tạo động lực và nâng đỡ thành viên; manager là người quản lý và thực thi để đạt mục tiêu.","Phân biệt leader / manager (giảng)."],
+["8-03",3,"보고서의 오류만 빨간 펜으로 고칠 뿐 방향 제시나 동기부여를 하지 않는 상사는 리더보다는 [[관리자|매니저|manager]]에 가깝다.","Cấp trên chỉ cầm bút đỏ sửa lỗi báo cáo, không chỉ hướng, không động viên thì giống manager hơn là leader.","Hình ảnh 'bút đỏ' của giáo sư."],
+// 8-04
+["8-04",1,"[[리더십|leadership]]이란 목표달성을 위하여 사람들의 행동에 영향을 미치는 과정이다.","Lãnh đạo là quá trình ảnh hưởng đến hành vi của con người để đạt mục tiêu.","Định nghĩa slide 7."],
+["8-04",2,"리더십이란 [[목표달성|목표 달성]]을 위하여 사람들의 [[행동]]에 영향을 미치는 과정이다.","Lãnh đạo là quá trình tác động đến hành vi của con người nhằm đạt mục tiêu.","Mục đích (목표달성) và đối tượng (행동)."],
+["8-04",3,"리더십은 직위에 따른 명령 그 자체가 아니라, 목표달성을 위하여 사람들의 행동에 [[영향]]을 미치는 [[과정]]이다.","Lãnh đạo không phải bản thân mệnh lệnh theo chức vị, mà là quá trình gây ảnh hưởng đến hành vi con người để đạt mục tiêu.","Bản chất: 영향 + 과정."],
+// 8-05
+["8-05",1,"리더십 이론은 [[특성이론|특성 이론]] → 행위이론 → 상황이론의 순서로 전개되었다.","Lý thuyết lãnh đạo phát triển theo thứ tự: thuyết đặc điểm → thuyết hành vi → thuyết tình huống.","Bẫy đảo thứ tự (그림 8-2)."],
+["8-05",2,"'어떤 사람이 리더십이 있을까?'라는 질문에서 출발해 공통적인 특성을 파악하는 것은 [[특성이론|특성 이론]]이고, '리더가 어떻게 행동할 때 리더십이 발휘될까?'에서 출발해 [[행동양식|행동 양식]]을 파악하는 것은 행위이론이다.","Xuất phát từ câu hỏi 'ai có tố chất lãnh đạo?' để tìm đặc điểm chung là thuyết đặc điểm; từ câu hỏi 'lãnh đạo hành động thế nào thì phát huy được?' để tìm kiểu hành vi là thuyết hành vi.","Câu hỏi xuất phát của từng thuyết (그림 8-2)."],
+["8-05",2,"상황이론은 '어떤 상황에서 리더의 어떤 행동이 리더십을 발휘할까?'라는 질문에서 출발하여, 조직이 처한 [[상황]]과 리더의 [[행동양식|행동 양식|행동]]을 연계한다.","Thuyết tình huống xuất phát từ câu hỏi 'trong tình huống nào thì hành vi nào của lãnh đạo phát huy hiệu quả?', và gắn tình huống của tổ chức với kiểu hành vi của lãnh đạo.","Câu hỏi của 상황이론."],
+["8-05",3,"조별과제 팀장을 고를 때 서로 잘 아는 팀과 처음 만난 사람들로 구성된 팀에 필요한 팀장 유형이 다르다고 보는 관점은 [[상황이론|상황 이론]]이며, 이 이론은 [[행위이론|행위 이론|행동이론]] 다음에 등장했다.","Quan điểm cho rằng nhóm đã quen nhau và nhóm toàn người lạ cần kiểu trưởng nhóm khác nhau là thuyết tình huống; thuyết này xuất hiện sau thuyết hành vi.","Nhận diện thuyết + thứ tự phát triển."],
+// 8-06
+["8-06",1,"추진력, 자신감, 창조성, 인지능력 등 성공적인 리더의 공통적인 특성을 제시한 학자는 [[E. Locke|로크|locke|에드윈 로크]]이다.","Người đưa ra các đặc điểm chung của lãnh đạo thành công như sức thúc đẩy, tự tin, sáng tạo, năng lực nhận thức là E. Locke.","Người đề xuất (slide 8)."],
+["8-06",2,"E. Locke가 제시한 성공적인 리더의 특성은 추진력, 자신감, 창조성, [[인지능력|인지 능력]], 경영지식, 동기부여, [[유연성]], 정직과 청렴이다.","Đặc điểm của lãnh đạo thành công theo E. Locke: sức thúc đẩy, tự tin, sáng tạo, năng lực nhận thức, kiến thức kinh doanh, tạo động lực, linh hoạt, trung thực và liêm chính.","8 đặc điểm (mẹo: 추·자·창·인·경·동·유·정). 자존감 KHÔNG có trong danh sách.","u"],
+["8-06",3,"정보를 많이 가지고 있지만 이를 종합하여 판단을 내리지 못하는 팀장은 E. Locke의 리더 특성 중 [[인지능력|인지 능력]]이 부족한 것이며, 교수님은 8가지 특성 중 [[정직과 청렴|정직·청렴|정직|청렴]]을 가장 중요하다고 강조했다.","Trưởng phòng có nhiều thông tin nhưng không tổng hợp ra nhận định được là thiếu năng lực nhận thức; giáo sư nhấn mạnh trung thực và liêm chính là quan trọng nhất.","Nhận diện đặc điểm + điểm giáo sư nhấn mạnh."],
+// 8-07
+["8-07",1,"리더의 행동을 '생산에 대한 관심'과 '사람에 대한 관심'의 두 차원으로 구분하여 리더십 유형을 설명하는 이론은 [[행위이론|행위 이론|행동이론]]이다.","Lý thuyết chia hành vi lãnh đạo thành hai chiều 'quan tâm sản xuất' và 'quan tâm con người' để giải thích kiểu lãnh đạo là thuyết hành vi.","Định nghĩa slide 9."],
+["8-07",2,"행위이론은 리더의 행동을 [[생산]]에 대한 관심 차원과 [[사람|인간]]에 대한 관심 차원으로 구분한다.","Thuyết hành vi chia hành vi của lãnh đạo thành chiều quan tâm đến sản xuất và chiều quan tâm đến con người.","Hai chiều — nền tảng của lưới lãnh đạo."],
+["8-07",2,"행위이론은 리더가 어느 차원에 더 관심을 가지는지에 따라 리더십 [[유형]]을 구분한 후 어떤 유형이 [[바람직]]한가를 설명하려는 이론이다.","Thuyết hành vi phân loại kiểu lãnh đạo theo việc lãnh đạo quan tâm chiều nào hơn, rồi giải thích kiểu nào là đáng mong muốn.","Mục đích của 행위이론 (slide 9)."],
+// 8-08
+["8-08",1,"블레이크와 머튼의 리더십 격자이론에서 가장 이상적인 유형은 [9,9]인 [[팀형|팀|team형]]이다.","Trong lưới lãnh đạo của Blake & Mouton, kiểu lý tưởng nhất là kiểu đội [9,9].","팀형 là lý tưởng (giáo sư nhấn mạnh)."],
+["8-08",2,"리더십 격자이론은 다른 말로 [[관리격자이론|관리 격자 이론|관리격자]]이라고 하며, [[블레이크|blake|R. Blake]]와 머튼이 제시하였다.","Lưới lãnh đạo còn gọi là lý thuyết lưới quản trị, do Blake và Mouton đưa ra.","Tên khác + người đề xuất."],
+["8-08",2,"리더십 격자이론에서 [1,1]은 [[무관심형]], [5,5]는 [[중간형|중도형]]이다.","Trong lưới lãnh đạo, [1,1] là kiểu thờ ơ, [5,5] là kiểu trung dung.","Tên các tọa độ (그림 8-3)."],
+["8-08",3,"KPI 달성을 위해 팀원들에게 야근을 강요하면서 개인 사정은 전혀 묻지 않는 팀장은 [[9,1|[9,1]|91]]인 [[능력지향형|능력 지향형|과업형]]에 해당한다.","Trưởng phòng ép làm đêm để đạt KPI, không hỏi han hoàn cảnh ai, thuộc kiểu [9,1] – hướng năng lực (công việc).","Tọa độ đọc [sản xuất, con người]; đừng đảo với [1,9]."],
+["8-08",3,"친절하지만 잘못한 직원에게 지적을 하지 못하는 점장은 [1,9]의 [[컨트리 클럽형|컨트리클럽형|컨트리 클럽]]에 해당하며, 교수님은 [9,9]의 [[팀형|팀]]이 되려면 먼저 업무를 파악하고 규정을 숙지해야 한다고 했다.","Quản lý thân thiện nhưng không dám nhắc nhân viên làm sai thuộc kiểu câu lạc bộ đồng quê [1,9]; giáo sư nói muốn thành kiểu đội [9,9] thì trước hết phải nắm việc và thuộc quy định.","Con đường thành 팀형: '머리는 차갑게, 가슴은 뜨겁게'."],
+// 8-09
+["8-09",2,"상황이론은 리더의 행위와 조직의 [[상황]]을 연계시켜 특정 상황에서 보다 유효한 리더십 유형을 찾고자 하는 접근방법이며, 대표적인 학자는 [[피들러|fiedler|F. Fiedler]]이다.","Thuyết tình huống gắn hành vi lãnh đạo với tình huống tổ chức để tìm kiểu lãnh đạo hiệu quả hơn trong tình huống cụ thể; học giả tiêu biểu là Fiedler.","Định nghĩa slide 11."],
+["8-09",3,"피들러는 상황 변수로 리더와 구성원 간의 [[관계]]의 질, 과업의 [[구조화]] 정도, 지위가 갖는 권한을 제시했다.","Fiedler đưa ra 3 biến tình huống: chất lượng quan hệ giữa lãnh đạo và thành viên, mức độ cấu trúc hóa công việc, quyền lực của vị trí.","3 biến tình huống (giảng)."],
+["8-09",3,"피들러에 따르면 상황이 매우 유리하거나 매우 불리할 때는 [[과업]] 중심 리더십이, 중간 정도일 때는 [[관계]] 중심 리더십이 효과적이다.","Theo Fiedler, khi tình huống rất thuận lợi hoặc rất bất lợi thì lãnh đạo hướng công việc hiệu quả; khi lưng chừng thì lãnh đạo hướng quan hệ hiệu quả.","Kết luận mô hình Fiedler (xem lại slide 12)."],
+// 8-10
+["8-10",1,"어떤 목적을 달성하기 위하여 특정 방향으로 개인이 행동하도록 유도하는 것을 [[동기부여|동기 부여|motivation]]라고 한다.","Dẫn dắt cá nhân hành động theo một hướng nhất định để đạt mục đích nào đó gọi là tạo động lực.","Định nghĩa slide 14."],
+["8-10",2,"동기부여란 어떤 [[목적]]을 달성하기 위하여 특정 방향으로 개인이 행동하도록 [[유도]]하는 것이다.","Tạo động lực là dẫn dắt cá nhân hành động theo hướng nhất định để đạt mục đích.","Từ khóa 유도 (dẫn dắt)."],
+["8-10",3,"교수님은 동기부여가 사람을 마음대로 [[조종]]하는 것이 아니라 좋은 방향으로 [[유도]]하는 것이라고 강조했다.","Giáo sư nhấn mạnh tạo động lực không phải thao túng con người tùy ý mà là dẫn dắt theo hướng tốt.","Cặp 조종 / 유도 (giảng)."],
+// 8-11
+["8-11",1,"브룸의 기대이론과 아담스의 공정성 이론은 동기부여 이론 중 [[과정이론|과정 이론]]에 속한다.","Thuyết kỳ vọng của Vroom và thuyết công bằng của Adams thuộc nhóm thuyết quá trình.","Bẫy: 'Vroom thuộc 내용이론' là SAI."],
+["8-11",2,"동기부여 이론 중 [[내용이론|내용 이론]]은 무엇이 동기를 부여하는가를, [[과정이론|과정 이론]]은 어떤 과정을 통해 동기가 부여되는가를 설명한다.","Trong các thuyết động lực, thuyết nội dung giải thích CÁI GÌ tạo động lực, thuyết quá trình giải thích động lực được tạo QUA QUÁ TRÌNH NÀO.","Phân biệt 3 nhóm (giảng)."],
+["8-11",3,"야간 근무자가 무엇을 원하는지 파악하는 것은 내용이론, 열심히 하면 반드시 보상을 받는다는 확신을 주는 것은 과정이론, 잘하면 즉시 보상하고 지각하면 주의를 주는 것은 [[강화이론|강화 이론]]에 근거한 방법이며, 이 이론은 외부 환경적 [[결과]]에 초점을 둔다.","Tìm hiểu nhân viên ca đêm muốn gì là thuyết nội dung; cho họ tin rằng làm tốt chắc chắn được thưởng là thuyết quá trình; làm tốt thưởng ngay, đi trễ nhắc nhở là thuyết củng cố — thuyết này tập trung vào kết quả từ môi trường bên ngoài.","Xếp 3 nhóm lý thuyết vào tình huống."],
+// 8-12
+["8-12",2,"내용이론은 리더가 부하 종업원들의 [[욕구]]가 무엇인지, 욕구의 [[내용]]이 무엇인지 파악하는 것이다.","Thuyết nội dung là việc lãnh đạo tìm hiểu nhu cầu của cấp dưới là gì, nội dung nhu cầu là gì.","Định nghĩa slide 15."],
+["8-12",3,"매슬로우, 알더퍼, 허츠버그, 맥클리랜드의 이론은 모두 '무엇이' 동기를 부여하는가를 다루는 [[내용이론|내용 이론]]에 속한다.","Lý thuyết của Maslow, Alderfer, Herzberg, McClelland đều thuộc thuyết nội dung – bàn về CÁI GÌ tạo động lực.","Xếp các học giả vào đúng nhóm."],
+// 8-13
+["8-13",1,"매슬로우의 욕구단계론에서 가장 높은 단계의 욕구는 [[자아실현]] 욕구이다.","Trong tháp nhu cầu Maslow, bậc cao nhất là nhu cầu tự thể hiện.","Đỉnh tháp (그림 8-6)."],
+["8-13",2,"매슬로우의 욕구단계는 생리적 욕구 → [[안전]] 욕구 → 소속 욕구 → [[존경]] 욕구 → 자아실현 욕구의 순서이다.","Thứ tự nhu cầu Maslow: sinh lý → an toàn → thuộc về → được tôn trọng → tự thể hiện.","Bẫy thứ tự: 존경 cao hơn 소속."],
+["8-13",2,"매슬로우에 따르면 [[하위단계|하위 단계|하위]]의 욕구가 충족되지 않은 상황에서 [[상위단계|상위 단계|상위]]의 욕구를 충족해 주어도 동기부여가 되지 못한다.","Theo Maslow, khi nhu cầu bậc dưới chưa được thỏa mãn thì thỏa mãn nhu cầu bậc trên cũng không tạo được động lực.","Nguyên tắc cốt lõi slide 15."],
+["8-13",3,"끼니를 거를 정도로 생활비가 부족한 직원에게 '이달의 우수사원' 표창을 주어도 동기부여가 되지 않는 것은, [[존경]] 욕구보다 하위 단계인 [[생리적|생리]] 욕구가 충족되지 않았기 때문이다.","Nhân viên thiếu tiền đến mức bỏ bữa thì tặng bằng khen 'nhân viên xuất sắc tháng' cũng không tạo động lực, vì nhu cầu sinh lý (bậc thấp hơn nhu cầu được tôn trọng) chưa được thỏa mãn.","Áp dụng nguyên tắc bậc dưới trước."],
+["8-13",3,"스타벅스가 직원을 '파트너'라고 부르며 소속감을 높이는 것은 매슬로우의 [[소속]] 욕구를 자극하는 방법이다.","Starbucks gọi nhân viên là 'partner' để tăng cảm giác gắn bó: đây là cách kích thích nhu cầu thuộc về.","Nhận diện bậc nhu cầu trong ví dụ."],
+// 8-14
+["8-14",2,"알더퍼의 ERG 이론은 존재욕구(E), [[관계]]욕구(R), 성장욕구(G)로 구성되며, 둘 이상의 욕구를 [[동시에|동시]] 추구할 수 있다고 본다.","Thuyết ERG của Alderfer gồm nhu cầu tồn tại, quan hệ, phát triển, và cho rằng có thể theo đuổi đồng thời hai nhu cầu trở lên.","Khác Maslow: 3 nhóm, đồng thời."],
+["8-14",3,"승진에 계속 실패한 직원이 급여 인상을 더 강하게 요구하게 되는 것은 ERG 이론에서 상위 욕구가 충족되지 않으면 하위 욕구로 돌아가는 [[퇴행|좌절퇴행|좌절-퇴행]]으로 설명되며, 이는 상향 이동만 인정하는 [[매슬로우|매슬로|maslow]]의 이론과 다른 점이다.","Nhân viên mãi không được thăng chức chuyển sang đòi tăng lương: ERG giải thích bằng 'thoái lui' (nhu cầu cao không thỏa mãn thì lùi xuống), khác với Maslow chỉ đi lên.","퇴행 là điểm khác biệt ERG vs Maslow."],
+// 8-15
+["8-15",2,"허츠버그의 2요인이론에서 급여, 근무조건, 상사와의 관계는 [[위생요인|위생 요인]]이고, 성취, 인정, 일 자체, 승진은 [[동기요인|동기 요인]]이다.","Trong thuyết hai yếu tố của Herzberg, lương, điều kiện làm việc, quan hệ với cấp trên là yếu tố duy trì; thành tựu, công nhận, bản thân công việc, thăng tiến là yếu tố động viên.","Bẫy: 'lương là 동기요인' là SAI."],
+["8-15",3,"허츠버그는 '만족의 반대는 [[불만족]]이 아니라 만족하지 않는 것'이라고 보았으므로, 급여를 조금 올리고 에어컨을 새로 설치하면 불만은 사라지지만 [[동기부여|동기 부여]]가 되지는 않는다.","Herzberg cho rằng 'đối lập của hài lòng không phải là bất mãn mà là không hài lòng', nên tăng lương nhẹ và lắp điều hòa mới làm hết than phiền nhưng không tạo động lực.","Câu nổi tiếng của Herzberg (giảng)."],
+// 8-16
+["8-16",2,"맥클리랜드의 [[학습된 욕구이론|학습된 욕구 이론|학습된욕구이론|학습된 욕구]]은 친교 욕구, [[권력]] 욕구, 성취 욕구를 제시한다.","Thuyết nhu cầu học được của McClelland đưa ra nhu cầu liên kết, quyền lực, thành tựu.","Điểm riêng của McClelland là nhu cầu quyền lực."],
+// 8-17
+["8-17",1,"동기의 강도가 동기부여 정도를 좌우한다고 보는 기대이론은 [[브룸|vroom|V. Vroom]]이 제시하였다.","Thuyết kỳ vọng – cho rằng cường độ động cơ quyết định mức động lực – do Vroom đưa ra.","Người đề xuất (slide 18)."],
+["8-17",2,"브룸의 기대이론에서 동기의 강도 = 행동의 결과에 대한 [[인식가치|인식 가치]] × 결과의 실현 [[인식가능성|인식 가능성|가능성]] 정도이다.","Theo Vroom, cường độ động cơ = giá trị cảm nhận về kết quả của hành vi × mức khả năng thực hiện được kết quả mà người đó cảm nhận.","Công thức slide 18."],
+["8-17",2,"기대이론에서 동기의 강도는 두 요소의 [[곱|곱셈|곱하기|×|x]]으로 결정되므로, 둘 중 하나가 [[0|영|제로|zero]]이면 동기의 강도도 0이 된다.","Trong thuyết kỳ vọng, cường độ động cơ là TÍCH của hai yếu tố, nên một yếu tố bằng 0 thì động cơ cũng bằng 0.","Bẫy: 'tổng (합)' là SAI."],
+["8-17",3,"악어 이빨 칫솔질 아르바이트의 보수를 200만 원에서 2억 원으로 올리면 결과에 대한 [[인식가치|인식 가치]]가 커지지만, 성공 가능성이 거의 없다고 느끼면 동기의 강도는 여전히 낮으며, 이 이론은 동기부여 이론 중 [[과정이론|과정 이론]]에 속한다.","Tăng tiền công đánh răng cá sấu từ 2 triệu lên 200 triệu won thì giá trị cảm nhận tăng, nhưng nếu thấy gần như không thể làm được thì động cơ vẫn thấp; thuyết này thuộc thuyết quá trình.","Ví dụ cá sấu của giáo sư + phân nhóm."],
+// 8-18
+["8-18",2,"아담스의 [[공정성]] 이론은 자신이 일한 것에 대한 대가의 [[비율]]과 타인의 그것을 상대적으로 비교하여 그 결과에 따라 반응한다는 이론이다.","Thuyết công bằng của Adams cho rằng con người so sánh tỷ lệ thù lao/công sức của mình với người khác và phản ứng theo kết quả so sánh.","Định nghĩa slide 17."],
+["8-18",3,"열심히 일한 직원이 게으른 동료와 같은 급여를 받자 일을 덜 하기 시작했다면, 이는 공정성 이론에서 가장 흔한 반응인 자신의 [[투입|노력|투입물]]을 줄이는 것이며, 교수님은 많이 일한 사람이 많이 받는 공정성과 똑같이 나누는 [[형평성]]을 구분했다.","Nhân viên chăm chỉ nhận lương bằng đồng nghiệp lười nên bắt đầu làm ít đi: đó là phản ứng phổ biến nhất – giảm công sức; giáo sư phân biệt công bằng (làm nhiều được nhiều) với bình quân (chia đều).","Phản ứng phổ biến + cặp 공정성/형평성."],
+// 8-19
+["8-19",1,"강화이론의 네 가지 강화 전략은 긍정적 강화, 부정적 강화, [[처벌]], 소멸이다.","4 chiến lược củng cố: củng cố tích cực, củng cố tiêu cực, trừng phạt, triệt tiêu.","4 chiến lược (slide 19)."],
+["8-19",2,"사람의 행동이 환경적인 [[결과]]에 의하여 결정된다고 보는 이론은 [[강화이론|강화 이론]]이다.","Lý thuyết cho rằng hành vi con người do kết quả từ môi trường quyết định là thuyết củng cố.","Định nghĩa slide 19."],
+["8-19",3,"강화이론은 파블로프와 [[스키너|skinner]]의 학습이론에 기초하며, 강화를 매번 주는 지속적 강화와 가끔 주는 [[간헐적]] 강화로 강화 일정을 나눌 수 있다.","Thuyết củng cố dựa trên thuyết học tập của Pavlov và Skinner; lịch củng cố chia thành củng cố liên tục (mỗi lần) và củng cố gián đoạn (thỉnh thoảng).","Nền tảng + lịch củng cố (giảng)."],
+// 8-20
+["8-20",1,"불량품 없이 목표생산성을 달성했을 때 급여 인상 등의 보상과 격려를 주는 것은 [[긍정적 강화|긍정적강화|적극적 강화|정적 강화]]이다.","Đạt năng suất mục tiêu không có hàng lỗi thì được tăng lương, khen thưởng, động viên: củng cố tích cực.","그림 8-8."],
+["8-20",2,"목표생산성을 달성한 직원에게 잔소리를 하지 않는 것은 [[부정적 강화|부정적강화|소극적 강화]]이고, 징계를 하는 것은 [[처벌]]이다.","Không cằn nhằn nhân viên đạt năng suất mục tiêu là củng cố tiêu cực; kỷ luật là trừng phạt.","Bẫy: 부정적 강화 ≠ 처벌."],
+["8-20",2,"교수님은 긍정적 강화를 [[적극적]] 강화, 부정적 강화를 [[소극적]] 강화라고도 설명했다.","Giáo sư giải thích củng cố tích cực còn gọi là 적극적 강화, củng cố tiêu cực còn gọi là 소극적 강화.","Tên khác (giảng)."],
+["8-20",3,"CU 점장이 지각하는 직원에게 약속했던 개근 수당을 주지 않는 것은 [[소멸]]이고, 직원이 제시간에 출근하기 시작하자 매일 아침 하던 잔소리를 멈추는 것은 [[부정적 강화|부정적강화|소극적 강화]]이다.","Quản lý CU không trả phụ cấp chuyên cần đã hứa cho nhân viên đi trễ là triệt tiêu; nhân viên bắt đầu đúng giờ thì thôi nhắc mỗi sáng là củng cố tiêu cực.","Nhận diện 소멸 và 부정적 강화 — hai chiến lược hay nhầm."],
+["8-20",3,"처벌은 바람직하지 않은 행동을 줄이기 위한 것이고, 부정적 강화는 [[바람직한]] 행동을 늘리기 위한 것이므로 둘은 [[종속변수|종속 변수]]가 다르다.","Trừng phạt nhằm giảm hành vi không mong muốn, còn củng cố tiêu cực nhằm tăng hành vi mong muốn, nên biến phụ thuộc của chúng khác nhau.","Câu giáo sư: '처벌과 부정적 강화는 종속변수가 다르다'."],
+// 8-21
+["8-21",2,"[[팀]]은 공동의 목표를 추구하면서 일상적으로 상호작용을 하는 사람들의 [[집단]]이다.","Đội là nhóm người theo đuổi mục tiêu chung và tương tác hằng ngày.","팀 = 집단 (slide 21)."],
+["8-21",2,"[[팀워크]]는 공동의 목표를 달성하기 위하여 사람들이 함께 일하는 [[과정]]이다.","Làm việc nhóm là quá trình mọi người cùng làm việc để đạt mục tiêu chung.","팀워크 = 과정; bẫy đảo với 팀."],
+// 8-22
+["8-22",2,"팀의 유용성에는 문제해결에 보다 많은 [[자원]]을 활용 가능, [[의사결정]]의 질 향상, 과업에 대한 참여도 높임, 개인의 만족도 증가, 각종 업무수단의 활용과 통제가 용이함이 있다.","Lợi ích của đội: dùng được nhiều nguồn lực hơn để giải quyết vấn đề, nâng chất lượng quyết định, tăng mức tham gia, tăng hài lòng cá nhân, dễ dùng và kiểm soát phương tiện làm việc.","5 lợi ích (slide 21)."],
+["8-22",3,"팀에서 정식 리더는 감독자이고, 동료들 사이에서 '으쌰으쌰' 분위기를 만드는 사람은 [[팀워크 촉진자|촉진자|팀워크촉진자]], 팀 밖에서 조언하는 교수님 같은 사람은 [[코치|coach]]이다.","Trong đội, lãnh đạo chính thức là người giám sát; người ngang hàng tạo không khí hăng hái là người thúc đẩy làm việc nhóm; người góp ý từ bên ngoài như giáo sư là huấn luyện viên.","4 vai trò trong đội (giảng)."],
+// 8-23
+["8-23",1,"[[의사소통|커뮤니케이션|communication]]이란 사람들 간에 의미가 담겨 있는 기호를 보내고 받는 과정이다.","Giao tiếp là quá trình gửi và nhận ký hiệu mang ý nghĩa giữa con người.","Định nghĩa slide 23."],
+["8-23",2,"의사소통이란 사람들 간에 [[의미]]가 담겨 있는 [[기호]]를 보내고 받는 과정이다.","Giao tiếp là quá trình gửi và nhận các ký hiệu chứa ý nghĩa giữa con người.","Hai từ khóa của định nghĩa."],
+// 8-24
+["8-24",1,"의사소통 과정에서 송화자는 전달 의도가 있는 의미를 [[기호화|부호화|encoding]]하여 메시지로 보낸다.","Trong giao tiếp, người gửi mã hóa ý nghĩa muốn truyền đạt rồi gửi đi dưới dạng thông điệp.","Bước ① (그림 8-10)."],
+["8-24",2,"의사소통 과정에서 [[송화자|송신자|발신자|sender]]는 의미를 기호화하고, [[수화자|수신자|receiver]]는 전달받은 의미를 해석한다.","Trong giao tiếp, người gửi mã hóa ý nghĩa, người nhận giải mã ý nghĩa nhận được.","Bẫy đảo chủ thể."],
+["8-24",2,"의사소통 과정은 ① 기호화 → ② 메시지/채널 → ③ [[해석|해독|decoding]] → ④ [[피드백|feedback]]의 순서로 진행되며, 그 과정에는 효과적인 의사소통을 방해하는 요인이 작용한다.","Quá trình giao tiếp: ① mã hóa → ② thông điệp/kênh → ③ giải mã → ④ phản hồi; trong quá trình có các yếu tố cản trở giao tiếp hiệu quả.","Thứ tự 4 bước."],
+["8-24",3,"자동차를 좋아하는 사람의 눈에 지나가는 신차만 유독 잘 보이는 것처럼, 수화자가 자신의 관심에 따라 정보를 골라 받아들이는 [[선택적 지각|선택적지각]]은 의미를 [[해석|해독]]하는 단계에서 오해를 일으키는 요인이다.","Như người thích xe chỉ để ý chiếc xe mới đi qua, nhận thức có chọn lọc – người nhận chọn thông tin theo mối quan tâm – là yếu tố gây hiểu lầm ở bước giải mã.","Ví dụ của giáo sư về 선택적 지각."],
+// 8-25
+["8-25",1,"송화자가 의도하는 메시지와 수화자가 해석하는 의미가 일치하는 의사소통을 [[효과적인|효과적]] 의사소통이라고 한다.","Giao tiếp mà thông điệp người gửi muốn truyền và ý nghĩa người nhận hiểu trùng nhau gọi là giao tiếp hiệu quả.","Định nghĩa slide 25."],
+["8-25",2,"[[효율적인|효율적]] 의사소통은 [[최소]]의 비용으로 효과적인 의사소통을 추구하는 것이다.","Giao tiếp hiệu suất là theo đuổi giao tiếp hiệu quả với chi phí tối thiểu.","Bẫy: '효과적 = 최소 비용' là SAI."],
+["8-25",3,"팀장이 회의 대신 카카오톡으로 지시해 비용은 줄였지만 팀원 절반이 잘못 이해했다면 [[효과적인|효과적]] 의사소통에 실패한 것이며, 효과적인 의사소통을 전제로 하는 [[효율적인|효율적]] 의사소통도 달성하지 못한 것이다.","Trưởng nhóm gửi chỉ thị qua Kakao thay vì họp, tiết kiệm chi phí nhưng nửa nhóm hiểu sai: thất bại về giao tiếp hiệu quả, và cũng không đạt giao tiếp hiệu suất (vốn lấy hiệu quả làm tiền đề).","Quan hệ giữa 효과적 và 효율적."],
+["8-25",3,"교수님은 '입은 하나, 귀는 두 개'라며 의사소통의 핵심은 [[경청|듣기]]이라고 강조했고, 송화자와 수화자의 배경 [[지식]]이 비슷할수록 서로를 잘 이해할 수 있다고 설명했다.","Giáo sư nói 'miệng một, tai hai' để nhấn mạnh cốt lõi của giao tiếp là lắng nghe, và hai bên có kiến thức nền giống nhau thì hiểu nhau tốt hơn.","Lời giáo sư về giao tiếp."],
+// 8-26
+["8-26",1,"전화나 방문객 때문에 대화가 자주 끊기는 것은 효과적인 의사소통의 실패요인 중 [[물리적]]인 방해에 해당한다.","Cuộc trao đổi bị ngắt quãng vì điện thoại hay khách đến là yếu tố cản trở vật lý.","Ví dụ trong slide 26 (전화, 방문객)."],
+["8-26",2,"효과적인 의사소통의 실패요인에는 의사소통 경로의 한계, 문서나 [[구두전달|구두 전달|구두]] 방식이 갖는 한계, [[비언어적]] 신호에 대한 잘못된 해석, 물리적인 방해, 정보의 여과가 있다.","Nguyên nhân thất bại của giao tiếp hiệu quả: giới hạn của kênh, giới hạn của cách truyền đạt văn bản hay lời nói, hiểu sai tín hiệu phi ngôn ngữ, cản trở vật lý, lọc thông tin.","5 nguyên nhân (slide 26)."],
+["8-26",3,"고객의 불만이 네 단계의 관리자를 거치면서 CEO에게는 '사소한 의견'으로만 전달되었다면, 이는 효과적인 의사소통의 실패요인 중 [[정보의 여과|정보여과|여과|정보 여과]]에 해당한다.","Khiếu nại của khách qua 4 cấp quản lý, đến CEO chỉ còn 'vài ý kiến nhỏ': đó là lọc thông tin.","정보의 여과 — giáo sư dự kiến hỏi."],
+["8-26",3,"협상 상대가 침묵한 것을 동의로 받아들였다가 문제가 생겼다면 이는 [[비언어적]] 신호에 대한 잘못된 해석에 해당하며, 메신저로만 소통해 어조가 전달되지 않은 것은 의사소통 [[경로]]의 한계에 해당한다.","Hiểu sự im lặng của đối tác là đồng ý rồi gặp rắc rối là hiểu sai tín hiệu phi ngôn ngữ; chỉ nhắn tin nên không truyền được giọng điệu là giới hạn của kênh giao tiếp.","Nhận diện 2 nguyên nhân trong tình huống."]
+);
+
+// ===== NGÂN HÀNG O/X =====  [KU, câu, đáp án, giải thích]
+OX.push(
+["4-16","시장은 구매자 시장에서 판매자 시장으로 이동하였다.","X","Đúng là 판매자 시장 → 구매자 시장."],
+["4-16","고객은 불특정 다수를 의미하고, 소비자는 제품을 한 번 이상 구매한 사람이다.","X","Bị đảo: 소비자 = số đông không xác định; 고객 = đã mua ít nhất 1 lần."],
+["4-18","산업의 성장률이 높을수록 경쟁강도는 높아진다.","X","Tỷ lệ nghịch: tăng trưởng cao → cạnh tranh giảm."],
+["4-18","진입장벽이 높을수록 경쟁강도는 높아진다.","X","Rào cản cao → ít người mới vào → cạnh tranh giảm."],
+["4-18","대체재의 수가 많을수록 경쟁강도는 높아진다.","O","Tỷ lệ thuận."],
+["4-09","간접환경 중 기업에 직접적으로 영향을 미치는 환경은 사회·문화적 환경뿐이다.","X","Môi trường gián tiếp duy nhất ảnh hưởng trực tiếp là môi trường KINH TẾ."],
+["4-09","경제적 환경은 직접환경에 속한다.","X","Thuộc gián tiếp nhưng tác động trực tiếp."],
+["4-05","정부는 일반환경에 속한다.","X","정부 thuộc 업무환경; 정치·법률적 환경 mới thuộc 일반환경."],
+["4-08","3C 분석은 고객, 경쟁자, 공급자를 분석하는 것이다.","X","C thứ ba là 자사 (Company)."],
+["4-08","3C 분석에서 가장 먼저 분석해야 하는 것은 자사이다.","X","Khách hàng trước (시장의 매력도)."],
+["4-03","전략을 먼저 수립한 후 환경분석을 실시한다.","X","환경분석 phải 선행."],
+["4-14","사회·문화적 환경은 국지적 성격보다 글로벌 성격이 강하다.","X","국지적 성격이 강함."],
+["4-15","고배경 문화는 문서를, 저배경 문화는 맥락을 중시한다.","X","Bị đảo: 고배경 = 맥락, 저배경 = 문서."],
+["4-28","윤리적 책임과 자선적 책임은 사회가 요구하는 책임이다.","X","Đạo đức, từ thiện = 기대; kinh tế, pháp lý = 요구."],
+["4-28","캐롤의 CSR 피라미드에서 가장 기본이 되는 단계는 자선적 책임이다.","X","Dưới cùng là 경제적 책임."],
+["4-30","학교가 인재를 양성하여 사회에 이익을 주는 것은 외부불경제의 예이다.","X","Đó là 외부경제."],
+["4-29","기업의 사회적 책임이 요구되는 이유 중 하나는 외부경제이다.","X","Lý do là 외부불경제."],
+["4-24","사외이사제도와 외부회계감사제도는 전문경영인을 동기부여하기 위한 제도이다.","X","Đây là chế độ GIÁM SÁT (감시)."],
+["4-33","CSV는 기업의 핵심역량이 없어도 기부만으로 실현할 수 있다.","X","CSV cần 핵심역량; quyên góp là CSR."],
+["4-20","SCM의 궁극적인 목적은 공급망 내 개별 기업의 이익 극대화이다.","X","Mục đích là lợi ích toàn chuỗi."],
+["4-06","내부환경도 업무환경과 마찬가지로 통제할 수 없으므로 대응만 가능하다.","X","내부환경 có thể chủ động thay đổi (변화)."],
+["4-27","조직문화는 쉽게 형성되며 동류집단과 관계없이 형성된다.","X","Khó hình thành; hình thành theo 동류집단."],
+["4-02","기업은 개방시스템으로서 자원을 환경에서 조달하고 재화와 서비스를 다시 환경에 공급한다.","O","Đúng theo slide 8."],
+["4-09","경제적 환경은 간접환경이지만 기업에 직접적으로 영향을 미친다.","O","Lời giáo sư nhắc nhiều lần."],
+["4-05","금융기관과 지역사회는 업무환경에 속한다.","O","업무환경 gồm 소비자, 경쟁자, 공급자, 금융기관, 지역사회, 정부."],
+["4-19","슬라이드에서 인적자원의 공급자로 제시한 것은 학교이다.","O","Đúng theo slide 37."],
+["4-28","경제적 책임과 법적 책임은 사회가 요구하는 책임이다.","O","Hai tầng dưới = 요구."],
+["4-33","CSV는 마이클 포터와 마크 크라머가 제안하였다.","O","Đúng theo slide 53."],
+["4-21","타인자본은 주로 주주로부터 조달한다.","X","타인자본 được huy động qua 금융기관."],
+["4-31","시장실패의 비용이 커질수록 사회적 책임에 대한 요구는 줄어든다.","X","Càng lớn thì yêu cầu CSR càng TĂNG."],
+["4-32","현실적으로 본 CSR의 이해관계자에는 경쟁자에 대한 책임이 포함된다.","X","Danh sách: 소유주·주주, 종업원, 소비자, 지역사회 및 정부. Không có 경쟁자."],
+["4-11","불황이 되면 모든 산업이 반드시 나빠진다.","X","Có ngành bán chạy hơn khi suy thoái (라면, 소주)."],
+// Chương 5
+["5-02","계획은 목표 달성을 위한 의사결정 과정이고, 계획수립은 그 결과물이다.","X","Bị đảo: 계획수립 = quá trình, 계획 = kết quả."],
+["5-04","계획수립은 조직의 유연성을 떨어뜨린다.","X","Slide ghi 유연성 향상 là lợi ích."],
+["5-06","전술적 계획은 3년 이상의 장기계획으로 최고경영자가 수립한다.","X","전술적 = 1~3년, 중간관리자."],
+["5-07","전술적 계획은 외부환경 의존적이다.","X","내부환경 의존적."],
+["5-07","생산계획, 재무계획, 마케팅계획, 인적자원계획은 운영계획에 해당한다.","O","Đúng theo slide 15."],
+["5-09","정책은 특정 상황에서 행동을 세세하게 규정한 것이다.","X","Đó là 절차; 정책 là hướng dẫn rộng."],
+["5-10","예산은 반복적인 업무에 사용되는 표준계획이다.","X","예산 là 일회성 (비반복적)."],
+["5-12","벤치마킹은 예측을 기반으로 하는 계획수립기법이다.","X","벤치마킹 dựa trên 외부조직."],
+["5-13","예측의 목적은 미래의 정답을 정확히 맞히는 것이다.","X","Mục đích là giảm sai số (오차)."],
+["5-14","상황대응 계획법은 장기간 예측기법이다.","X","Là ngắn hạn; 시나리오 mới là dài hạn."],
+["5-15","로열 더치 셸은 시나리오 계획법의 사례이다.","O","Đúng theo slide 23."],
+["5-16","벤치마킹 대상은 규모가 큰 기업으로 한정된다.","X","Không giới hạn quy mô."],
+["5-16","벤치마킹 결과 성장은 45%, 생산성은 69% 개선되었다.","X","Đúng là 성장 69%, 생산성 45%."],
+["5-17","참여적 계획수립법의 단점은 활용 가능한 정보가 줄어드는 것이다.","X","Nhược điểm là tốn thời gian; thông tin lại tăng."],
+["5-20","MBO의 문제점 중 하나는 장기간의 목표만을 지나치게 강조하는 것이다.","X","Là 단기간."],
+["5-18","MBO는 상급자가 일방적으로 목표를 정하여 하급자에게 부여하는 방식이다.","X","Cùng đặt mục tiêu (함께)."],
+["5-02","계획은 계획수립 활동의 결과물이다.","O","Đúng theo slide 6."],
+["5-07","전술적 계획은 구체적, 중기적이며 내부환경 의존적이다.","O","Đúng theo slide 14."],
+["5-17","참여적 계획수립법의 단점은 계획수립 시 시간이 많이 소요된다는 것이다.","O","Đúng theo slide 26."],
+["5-11","예산과 프로젝트 스케줄은 모두 일회성을 갖는 계획이다.","O","Cả hai dành cho công việc không lặp lại."],
+["5-14","상황대응 계획법은 환경변화로 당초 계획이 부적절해졌을 때 행동을 수정하는 단기간 예측기법이다.","O","Đúng theo slide 23."],
+["5-06","단기계획은 운영계획으로 1년 이하의 기간이며 하위관리자가 수립한다.","O","Đúng theo 표 5-1."],
+["5-19","MBO에서 목표를 세울 때는 구체적이고, 시간이 명시되며, 도전가능하고, 측정가능해야 한다.","O","4 tiêu chuẩn (slide 33)."],
+// Chương 8
+["8-02","지휘과정의 구성요소는 팀, 리더십, 동기부여, 통제이다.","X","Yếu tố thứ tư là 의사소통."],
+["8-02","사람, 자본, 정보, 전략은 지휘의 산출물이다.","X","Đó là 투입물."],
+["8-05","리더십 이론은 행위이론 → 특성이론 → 상황이론 순으로 전개되었다.","X","Đúng là 특성 → 행위 → 상황."],
+["8-06","E. Locke가 제시한 성공적인 리더의 특성에는 자존감이 포함된다.","X","자존감 là giáo sư bổ sung, không có trong danh sách."],
+["8-08","관리격자이론에서 [9,1]은 컨트리 클럽형이다.","X","[9,1] là 능력지향형; [1,9] là 컨트리 클럽형."],
+["8-08","리더십 격자이론에서 가장 이상적인 유형은 [9,9] 팀형이다.","O","Đúng."],
+["8-11","브룸의 기대이론은 동기부여의 내용이론에 속한다.","X","Thuộc 과정이론."],
+["8-13","매슬로우에 따르면 하위 욕구가 충족되지 않아도 상위 욕구를 충족시키면 동기부여가 된다.","X","Không tạo được động lực."],
+["8-13","매슬로우의 욕구단계에서 소속 욕구는 존경 욕구보다 상위 단계이다.","X","존경 cao hơn 소속."],
+["8-17","동기의 강도는 결과의 인식가치와 실현 인식가능성의 합으로 결정된다.","X","Là tích (×)."],
+["8-20","부정적 강화는 바람직하지 않은 행동을 줄이기 위해 징계를 하는 것이다.","X","Đó là 처벌; 부정적 강화 bỏ điều khó chịu để tăng hành vi tốt."],
+["8-20","약속했던 보상 및 격려를 철회하는 것은 소멸에 해당한다.","O","Đúng theo hình 8-8."],
+["8-21","팀워크는 공동의 목표를 추구하며 상호작용하는 사람들의 집단이다.","X","Đó là 팀; 팀워크 là quá trình."],
+["8-24","의사소통 과정에서 기호화는 수화자가, 해석은 송화자가 한다.","X","Bị đảo."],
+["8-25","효과적인 의사소통이란 최소의 비용으로 의사소통을 하는 것이다.","X","Đó là 효율적."],
+["8-26","정보의 여과는 효과적인 의사소통의 실패요인이다.","O","Đúng theo slide 26."],
+["8-15","허츠버그에 따르면 급여 인상은 대표적인 동기요인이다.","X","Lương là 위생요인."],
+["8-05","리더십 이론은 특성이론 → 행위이론 → 상황이론 순으로 전개되었다.","O","Đúng theo 그림 8-2."],
+["8-14","알더퍼의 ERG 이론은 둘 이상의 욕구를 동시에 추구할 수 있다고 본다.","O","Khác Maslow."],
+["8-25","효율적인 의사소통은 최소의 비용으로 효과적인 의사소통을 추구하는 것이다.","O","Đúng theo slide 25."],
+["8-24","의사소통 과정에서 기호화는 송화자가 하고, 해석은 수화자가 한다.","O","Đúng theo 그림 8-10."],
+["8-10","동기부여란 어떤 목적을 달성하기 위하여 특정 방향으로 개인이 행동하도록 유도하는 것이다.","O","Đúng theo slide 14."],
+["8-07","행위이론은 리더의 행동을 생산에 대한 관심과 사람에 대한 관심의 두 차원으로 구분한다.","O","Đúng theo slide 9."],
+["8-14","ERG 이론에서는 상위 욕구가 충족되지 않으면 하위 욕구로 퇴행할 수 있다.","O","퇴행 (giảng)."],
+["8-20","처벌과 부정적 강화는 모두 바람직한 행동을 늘리기 위한 전략이다.","X","처벌 giảm hành vi không mong muốn; biến phụ thuộc khác nhau."],
+["8-01","지휘란 조직의 목표를 달성하기 위하여 조직구성원들에게 적절한 활동방향을 제시하는 과정이다.","O","Đúng theo slide 4."]
+);
+
+</script>
+<script>
+/* ==========================================================
+   경영학원론 기말고사 연습 v2 — 문장형 빈칸 채우기 엔진
+   ========================================================== */
+const LV_NAME={1:"Level 1 · 기본 개념",2:"Level 2 · 핵심 내용",3:"Level 3 · 응용·심화"};
+const CH_NAME={4:"4장 경영환경론",5:"5장 계획수립",8:"8장 지휘"};
+const CIRC="①②③④⑤";
+const STORE="gyeongyeong_final_v2";
+const RENDER={};
+
+/* ---------- build data ---------- */
+const KUM={};
+KU.forEach(r=>{KUM[r[0]]={id:r[0],ch:r[1],sec:r[2],name:r[3],star:r[4],
+  terms:r[5].split(";").map(t=>{const i=t.indexOf(":");return [t.slice(0,i),t.slice(i+1)];}),qs:[],ox:[]};});
+const QS=[];const QM={};
+(function(){const cnt={};
+QB.forEach(r=>{const ku=r[0];cnt[ku]=(cnt[ku]||0);const id=ku+"-"+String.fromCharCode(97+cnt[ku]);cnt[ku]++;
+  const seg=r[2].split(/\[\[|\]\]/);const parts=[],blanks=[];
+  seg.forEach((s,i)=>{if(i%2===0)parts.push(s);else blanks.push(s.split("|").map(x=>x.trim()));});
+  const q={id,ku,ch:KUM[ku].ch,lv:r[1],raw:r[2],parts,blanks,vi:r[3],why:r[4],un:r[5]==="u"};
+  QS.push(q);QM[id]=q;KUM[ku].qs.push(id);});
+})();
+const OXS=OX.map((r,i)=>{const o={id:"ox"+String(i+1).padStart(3,"0"),ku:r[0],ch:KUM[r[0]].ch,text:r[1],ans:r[2],ex:r[3]};KUM[r[0]].ox.push(o.id);return o;});
+const OXM={};OXS.forEach(o=>OXM[o.id]=o);
+
+/* ---------- state ---------- */
+function freshState(){return{chs:[4,5,8],qs:{},ox:{},kw:{},wrong:{},flag:{},full:{round:1,done:{},cur:null,lv:{1:0,2:0,3:0}},mocks:[]};}
+let S=freshState();
+try{const raw=localStorage.getItem(STORE);if(raw){S=Object.assign(freshState(),JSON.parse(raw));}}catch(e){}
+if(!S.full.lv)S.full.lv={1:0,2:0,3:0};
+function save(){try{localStorage.setItem(STORE,JSON.stringify(S));}catch(e){}}
+
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const norm=s=>String(s||"").normalize("NFC").toLowerCase().replace(/[\s·・‧∙\.\,\-_\/\(\)\[\]'"“”‘’~:;!?<>]/g,"").replace(/×/g,"x");
+const chOn=ch=>S.chs.includes(ch);
+const stars=n=>"★".repeat(n)+"☆".repeat(3-n);
+function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("on");clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove("on"),2200);}
+function pct(a,b){return b?Math.round(a/b*100):0;}
+
+/* ---------- grading ---------- */
+function gradeBlank(q,inputs){
+  const n=q.blanks.length;const res=new Array(n).fill(false);const show=new Array(n).fill(null);
+  const vals=inputs.map(norm);
+  if(!q.un){for(let i=0;i<n;i++){res[i]=vals[i]!==""&&q.blanks[i].some(a=>norm(a)===vals[i]);show[i]=i;}}
+  else{const used=new Array(n).fill(false);
+    for(let i=0;i<n;i++){const j=q.blanks.findIndex((b,k)=>!used[k]&&vals[i]!==""&&b.some(a=>norm(a)===vals[i]));
+      if(j>=0){used[j]=true;res[i]=true;show[i]=j;}}
+    for(let i=0;i<n;i++){if(show[i]===null){const j=used.findIndex(u=>!u);used[j]=true;show[i]=j;}}}
+  return{res,show,all:res.every(Boolean),nOk:res.filter(Boolean).length};
+}
+function recordBlank(q,inputs,g){
+  const st=S.qs[q.id]||(S.qs[q.id]={n:0,ok:0});
+  st.n++;if(g.all)st.ok++;st.last=Date.now();st.lastOK=g.all;st.inp=inputs;
+  g.res.forEach((ok,i)=>{if(!ok){const key=q.blanks[g.show[i]][0];const k=S.kw[key]||(S.kw[key]={n:0,inp:[],ku:q.ku});k.n++;
+    if(inputs[i]&&inputs[i].trim()){k.inp.unshift(inputs[i].trim());k.inp=[...new Set(k.inp)].slice(0,4);}}});
+  if(!g.all)S.wrong[q.id]={t:"b",ts:Date.now()};
+  save();
+}
+function recordOX(o,ans){
+  const ok=ans===o.ans;const st=S.ox[o.id]||(S.ox[o.id]={n:0,ok:0});st.n++;if(ok)st.ok++;st.lastOK=ok;st.last=Date.now();
+  if(!ok)S.wrong[o.id]={t:"o",ts:Date.now(),a:ans};save();return ok;
+}
+
+/* ---------- question renderer (shared) ---------- */
+function blankHTML(q,opt){ // opt:{prefix, inputs, graded}
+  const inputs=opt.inputs||[];let h="";
+  q.parts.forEach((p,i)=>{h+=esc(p);if(i<q.blanks.length){
+    let cls="",val=inputs[i]||"";
+    if(opt.graded){cls=opt.graded.res[i]?"ok":"ng";}
+    h+=`<span class="bl"><span class="bn">${CIRC[i]}</span><input type="text" data-i="${i}" class="${cls}" value="${esc(val)}" autocomplete="off" autocapitalize="off" spellcheck="false" ${opt.graded?"readonly":""} aria-label="빈칸 ${i+1}"></span>`;}});
+  return h;
+}
+function qHeadHTML(q,no,isOX){
+  const k=KUM[q.ku];const fl=S.flag[q.id];
+  return `<div class="qhead"><span class="qno">${no}</span><span class="tag ch">${CH_NAME[k.ch]}</span><span class="tag">${esc(k.sec)}</span>${isOX?'<span class="tag">O/X</span>':`<span class="tag lv${q.lv}">${LV_NAME[q.lv]}</span>`}<span class="tag star" title="Mức quan trọng">${stars(k.star)}</span>${fl?'<span class="tag flagged">☆ 미확실</span>':""}</div>
+  <div class="muted" style="margin:-4px 0 8px">주제: <b>${esc(k.name)}</b></div>`;
+}
+function resultHTML(q,inputs,g){
+  const n=q.blanks.length;
+  const cls=g.all?"ok":(g.nOk>0?"part":"ng");
+  const verdict=g.all?"⭕ 정답입니다! (Đúng hết)":(g.nOk>0?`🔶 부분 정답 — ${g.nOk}/${n} chỗ trống đúng`:"❌ 오답입니다 (Sai)");
+  let full="";q.parts.forEach((p,i)=>{full+=esc(p);if(i<n){const j=g.show[i];full+=`<mark class="a">${esc(q.blanks[j][0])}</mark>`;}});
+  let rows="";for(let i=0;i<n;i++){const j=g.show[i];const b=q.blanks[j];
+    rows+=`<tr><td>${CIRC[i]}</td><td class="${g.res[i]?"okc":"ngc"}">${esc(inputs[i]||"(bỏ trống)")} ${g.res[i]?"✔":"✘"}</td><td><b>${esc(b[0])}</b>${b.length>1?`<div class="alt">Cũng chấp nhận: ${b.slice(1).map(esc).join(", ")}</div>`:""}</td></tr>`;}
+  const k=KUM[q.ku];
+  const ansSet=new Set(q.blanks.map(b=>norm(b[0])));
+  const terms=k.terms.slice().sort((a,b)=>(ansSet.has(norm(b[0]))?1:0)-(ansSet.has(norm(a[0]))?1:0));
+  return `<div class="result ${cls}"><div class="verdict">${verdict}</div>
+  <h4>① Câu hoàn chỉnh</h4><div class="full">${full}</div>
+  <h4>② Đáp án từng chỗ trống</h4><table class="bt"><tr><th style="width:44px">#</th><th>Bạn trả lời</th><th>Đáp án chuẩn</th></tr>${rows}</table>
+  ${q.un?'<div class="alt" style="margin-top:4px">※ Các chỗ trống của câu này là một danh sách: viết đúng thuật ngữ, thứ tự giữa các chỗ trống không bắt buộc.</div>':""}
+  <h4>③ Nghĩa cả câu (tiếng Việt)</h4><div class="vi">${esc(q.vi)}</div>
+  <h4>④ Vì sao từ khóa này quan trọng</h4><div class="why">${esc(q.why)}</div>
+  <h4>⑤ Thuật ngữ cần nhớ — ${esc(k.name)}</h4><ul class="terms">${terms.map(t=>`<li><b>${esc(t[0])}</b> · ${esc(t[1])}</li>`).join("")}</ul></div>`;
+}
+function autoWidth(inp){const len=[...inp.value].reduce((s,c)=>s+(/[ㄱ-힝]/.test(c)?1.05:.6),0);inp.style.width=Math.max(6.5,len+2)+"em";}
+function wireInputs(root,onSubmit){
+  const ins=[...root.querySelectorAll(".qtext input")];
+  ins.forEach((inp,i)=>{autoWidth(inp);
+    inp.addEventListener("input",()=>autoWidth(inp));
+    inp.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();
+      if(inp.readOnly){onSubmit("next");return;}
+      if(i<ins.length-1)ins[i+1].focus();else onSubmit("submit");}});});
+  return ins;
+}
+
+/* ==========================================================
+   NAV / CHAPTERS
+   ========================================================== */
+let curView="home";
+function show(v){curView=v;document.querySelectorAll("section.view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));
+  document.querySelectorAll("nav.tabs button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
+  window.scrollTo({top:0});RENDER[v]&&RENDER[v]();}
+function renderChips(){document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on",chOn(+c.dataset.ch)));}
+document.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{const ch=+c.dataset.ch;
+  if(chOn(ch)){if(S.chs.length===1){toast("Phải chọn ít nhất 1 chương");return;}S.chs=S.chs.filter(x=>x!==ch);}else S.chs.push(ch);
+  S.chs.sort();save();renderChips();P.reset();OXP.reset();show(curView);});
+document.querySelectorAll("nav.tabs button").forEach(b=>b.onclick=()=>show(b.dataset.v));
+
+/* ==========================================================
+   HOME
+   ========================================================== */
+function coverage(chs){chs=chs||S.chs;
+  const kus=Object.values(KUM).filter(k=>chs.includes(k.ch));
+  const kuSeen=kus.filter(k=>k.qs.some(id=>S.qs[id])).length;
+  const qs=QS.filter(q=>chs.includes(q.ch));const qSeen=qs.filter(q=>S.qs[q.id]).length;
+  let n=0,ok=0;qs.forEach(q=>{const s=S.qs[q.id];if(s){n+=s.n;ok+=s.ok;}});
+  let on=0,ook=0;OXS.filter(o=>chs.includes(o.ch)).forEach(o=>{const s=S.ox[o.id];if(s){on+=s.n;ook+=s.ok;}});
+  return{kus:kus.length,kuSeen,qs:qs.length,qSeen,n,ok,on,ook};
+}
+function kwTop(limit){return Object.entries(S.kw).filter(([k,v])=>chOn(KUM[v.ku].ch)).sort((a,b)=>b[1].n-a[1].n).slice(0,limit);}
+function kwHTML(limit){const top=kwTop(limit);if(!top.length)return '<div class="muted">Chưa có dữ liệu. Làm vài câu 빈칸 để thống kê từ khóa hay điền sai.</div>';
+  return '<div class="kw">'+top.map(([k,v])=>`<div><b>${esc(k)}</b> · sai ${v.n} lần<br><small>${esc(KUM[v.ku].name)}${v.inp.length?" · đã điền: "+v.inp.map(esc).join(", "):""}</small></div>`).join("")+"</div>";}
+RENDER.home=function(){
+  const c=coverage();const wrongN=Object.keys(S.wrong).filter(id=>chOn((QM[id]||OXM[id]||{}).ch)).length;
+  const best=S.mocks.length?Math.max(...S.mocks.map(m=>m.score)):null;
+  const lvc={1:0,2:0,3:0};QS.filter(q=>chOn(q.ch)).forEach(q=>lvc[q.lv]++);const tot=lvc[1]+lvc[2]+lvc[3];
+  $("#v-home").innerHTML=`
+  <div class="card"><h2>📝 Đề thi cuối kỳ 경영학원론 — chương 4 · 5 · 8</h2>
+  <div class="muted">Hình thức giáo sư nói: <b>단답형 + O/X, tổng 20 câu</b>. Câu 단답형 trong file này đã được đổi thành <b>문장형 빈칸 채우기</b>: một câu văn tiếng Hàn đầy đủ, khuyết 1–2 từ khóa, bạn gõ đáp án trực tiếp vào chỗ trống.</div></div>
+  <div class="grid g4">
+   <div class="stat"><b>${pct(c.kuSeen,c.kus)}%</b><span>Kiến thức đã kiểm tra (${c.kuSeen}/${c.kus} đơn vị)</span></div>
+   <div class="stat"><b>${c.qSeen}/${c.qs}</b><span>Câu 빈칸 đã làm</span></div>
+   <div class="stat"><b>${c.n?pct(c.ok,c.n)+"%":"–"}</b><span>Tỷ lệ đúng 빈칸 (${c.ok}/${c.n} lượt)</span></div>
+   <div class="stat"><b>${c.on?pct(c.ook,c.on)+"%":"–"}</b><span>Tỷ lệ đúng O/X (${c.ook}/${c.on} lượt)</span></div>
+   <div class="stat"><b>${wrongN}</b><span>Câu trong 오답노트</span></div>
+   <div class="stat"><b>${best===null?"–":best+"점"}</b><span>Điểm 모의고사 cao nhất (${S.mocks.length} lần)</span></div>
+  </div>
+  <div class="card" style="margin-top:16px"><h3 style="margin-top:0">Bắt đầu luyện</h3>
+   <div class="grid g3">
+    <div><button class="btn pri big" style="width:100%" onclick="show('full')">🎯 전체 범위 빈칸 연습</button><div class="hint" style="margin-top:6px">Ưu tiên kiến thức chưa làm; hết một vòng thì sang vòng mới với vị trí khuyết khác.</div></div>
+    <div><button class="btn big" style="width:100%" onclick="show('blank')">✏️ 빈칸 연습 (theo chủ đề / level)</button><div class="hint" style="margin-top:6px">Lọc theo chương, chủ đề, level; có nút 이전/다음, đánh dấu câu chưa chắc.</div></div>
+    <div><button class="btn big" style="width:100%" onclick="show('mock')">⏱ 모의고사 20문제</button><div class="hint" style="margin-top:6px">12 câu 빈칸 + 8 câu O/X, giống đề thật, chấm sau khi nộp.</div></div>
+   </div></div>
+  <div class="card"><h3 style="margin-top:0">Ngân hàng câu hỏi (chương đang chọn: ${S.chs.join(", ")})</h3>
+   <div class="muted">${tot} câu 빈칸 · ${OXS.filter(o=>chOn(o.ch)).length} câu O/X · ${c.kus} đơn vị kiến thức. Tỷ lệ level trong ngân hàng:</div>
+   <div class="lvbar"><i style="width:${pct(lvc[1],tot)}%;background:var(--l1)"></i><i style="width:${pct(lvc[2],tot)}%;background:var(--l2)"></i><i style="width:${pct(lvc[3],tot)}%;background:var(--l3)"></i></div>
+   <div class="legend"><span><i style="background:var(--l1)"></i>Level 1: ${lvc[1]} (${pct(lvc[1],tot)}%)</span><span><i style="background:var(--l2)"></i>Level 2: ${lvc[2]} (${pct(lvc[2],tot)}%)</span><span><i style="background:var(--l3)"></i>Level 3: ${lvc[3]} (${pct(lvc[3],tot)}%)</span></div>
+   <div class="hint" style="margin-top:6px">Chế độ 전체 범위 và 모의고사 tự cân theo tỷ lệ đề xuất 20% / 50% / 30%.</div></div>
+  <div class="card"><h3 style="margin-top:0">🔑 Từ khóa bạn hay điền sai</h3>${kwHTML(8)}</div>
+  <div class="note">Cách chấm: không phân biệt hoa/thường, bỏ qua khoảng trắng và dấu · - / ( ). Chấp nhận cách viết tương đương đúng học thuật (ví dụ 일반환경 = 간접환경, SCM = 공급체인관리). Thuật ngữ sai thì không được tính đúng. Câu có 2 chỗ trống được chấm riêng từng chỗ.</div>`;
+};
+
+/* ==========================================================
+   빈칸 연습 (practice)
+   ========================================================== */
+const P={list:[],i:0,sess:{},opt:{lv:"all",ord:"seq",sec:"all",only:"all",ku:null},
+  reset(){this.list=[];this.i=0;this.sess={};this._built=false;},
+  build(){const o=this.opt;let L=QS.filter(q=>chOn(q.ch));
+    if(o.ku)L=L.filter(q=>q.ku===o.ku);
+    if(o.sec!=="all")L=L.filter(q=>KUM[q.ku].sec===o.sec);
+    if(o.lv!=="all")L=L.filter(q=>q.lv===+o.lv);
+    if(o.only==="new")L=L.filter(q=>!S.qs[q.id]);
+    if(o.only==="flag")L=L.filter(q=>S.flag[q.id]);
+    if(o.only==="wrong")L=L.filter(q=>S.wrong[q.id]);
+    if(o.ord==="rand")L=shuffle(L);
+    if(o.ord==="weak")L=L.slice().sort((a,b)=>score(a)-score(b));
+    this.list=L;this.i=0;this.sess={};
+    function score(q){const s=S.qs[q.id];if(!s)return 0.5+Math.random()*.01;return s.ok/s.n+Math.random()*.01;}
+  }};
+RENDER.blank=function(){
+  if(!P.list.length&&!P._built){P.build();}
+  P._built=true;
+  const secs=[...new Set(Object.values(KUM).filter(k=>chOn(k.ch)).map(k=>k.sec))];
+  const o=P.opt;
+  $("#v-blank").innerHTML=`
+  <div class="card"><div class="row">
+    <b>✏️ 빈칸 연습</b><span class="spacer"></span>
+    <select id="f-sec"><option value="all">Tất cả chủ đề</option>${secs.map(s=>`<option ${o.sec===s?"selected":""}>${esc(s)}</option>`).join("")}</select>
+    <select id="f-lv"><option value="all">Mọi level</option><option value="1" ${o.lv==="1"?"selected":""}>Level 1 · 기본</option><option value="2" ${o.lv==="2"?"selected":""}>Level 2 · 핵심</option><option value="3" ${o.lv==="3"?"selected":""}>Level 3 · 응용</option></select>
+    <select id="f-only"><option value="all">Tất cả câu</option><option value="new" ${o.only==="new"?"selected":""}>Chưa làm</option><option value="wrong" ${o.only==="wrong"?"selected":""}>Trong 오답노트</option><option value="flag" ${o.only==="flag"?"selected":""}>☆ Đánh dấu chưa chắc</option></select>
+    <select id="f-ord"><option value="seq">Theo thứ tự giáo trình</option><option value="rand" ${o.ord==="rand"?"selected":""}>Ngẫu nhiên</option><option value="weak" ${o.ord==="weak"?"selected":""}>Yếu trước</option></select>
+  </div>${o.ku?`<div class="row" style="margin-top:8px"><span class="tag ch">Chỉ luyện: ${esc(KUM[o.ku].name)}</span><button class="btn ghost" id="f-clearku">✕ bỏ lọc</button></div>`:""}</div>
+  <div id="p-body"></div>`;
+  const re=()=>{o.sec=$("#f-sec").value;o.lv=$("#f-lv").value;o.only=$("#f-only").value;o.ord=$("#f-ord").value;P.build();drawP();};
+  ["#f-sec","#f-lv","#f-only","#f-ord"].forEach(s=>$(s).onchange=re);
+  if($("#f-clearku"))$("#f-clearku").onclick=()=>{o.ku=null;P.build();RENDER.blank();};
+  drawP();
+};
+function drawP(){
+  const box=$("#p-body");
+  if(!P.list.length){box.innerHTML='<div class="card empty">Không có câu nào khớp bộ lọc. Hãy đổi bộ lọc hoặc chọn thêm chương.</div>';return;}
+  const q=P.list[P.i];const ss=P.sess[q.id];
+  const done=Object.keys(P.sess).length;
+  box.innerHTML=`
+  <div class="progress"><i style="width:${pct(P.i+1,P.list.length)}%"></i></div>
+  <div class="pmeta"><span>Câu ${P.i+1} / ${P.list.length}</span><span>Đã nộp trong lượt này: ${done} · đúng ${Object.values(P.sess).filter(x=>x.g.all).length}</span></div>
+  <div class="paper">${qHeadHTML(q,"문제 "+(P.i+1)+".")}
+   <div class="qinst">다음 문장의 빈칸에 알맞은 말을 쓰시오.</div>
+   <div class="qtext">${blankHTML(q,{inputs:ss?ss.inputs:[],graded:ss?ss.g:null})}</div>
+   <div class="qbar">
+    <button class="btn" id="b-prev" ${P.i===0?"disabled":""}>◀ 이전 문제</button>
+    <button class="btn flag ${S.flag[q.id]?"on":""}" id="b-flag">${S.flag[q.id]?"★ 미확실 표시됨":"☆ 미확실 표시"}</button>
+    <span class="spacer"></span>
+    ${ss?"":'<button class="btn pri" id="b-sub">제출</button>'}
+    <button class="btn ${ss?"pri":""}" id="b-next" ${P.i>=P.list.length-1?"disabled":""}>다음 문제 ▶</button>
+   </div>
+   <div class="hint" style="margin-top:6px">Enter: sang chỗ trống tiếp theo / nộp bài · sau khi nộp, Enter: câu tiếp theo</div>
+   <div id="p-res">${ss?resultHTML(q,ss.inputs,ss.g):""}</div>
+  </div>`;
+  const ins=wireInputs(box,act=>{if(act==="submit")submit();else next();});
+  if(!ss&&ins[0])ins[0].focus({preventScroll:true});
+  function submit(){const inputs=ins.map(x=>x.value);
+    if(inputs.every(v=>!v.trim())&&!confirm("Bạn chưa điền chỗ trống nào. Vẫn nộp?"))return;
+    const g=gradeBlank(q,inputs);recordBlank(q,inputs,g);
+    if(g.all&&P.opt.only==="wrong"){delete S.wrong[q.id];save();toast("Đúng rồi! Đã xóa khỏi 오답노트");}
+    P.sess[q.id]={inputs,g};drawP();$("#b-next")&&$("#b-next").focus({preventScroll:true});}
+  function next(){if(P.i<P.list.length-1){P.i++;drawP();}else toast("Đã hết danh sách câu hỏi");}
+  $("#b-prev").onclick=()=>{if(P.i>0){P.i--;drawP();}};
+  $("#b-next").onclick=next;
+  if($("#b-sub"))$("#b-sub").onclick=submit;
+  $("#b-flag").onclick=()=>{if(S.flag[q.id])delete S.flag[q.id];else S.flag[q.id]=1;save();drawP();};
+}
+
+/* ==========================================================
+   전체 범위 빈칸 연습 (full coverage engine)
+   ========================================================== */
+const F={hist:[],hi:-1,sess:{}};
+const LV_TARGET={1:.2,2:.5,3:.3};
+function pickFull(){
+  const kus=Object.values(KUM).filter(k=>chOn(k.ch)&&k.qs.length);
+  let pool=kus.filter(k=>!S.full.done[k.id]);
+  if(!pool.length){S.full.round++;S.full.done={};S.full.lv={1:0,2:0,3:0};save();
+    toast(`🎉 Đã kiểm tra hết toàn bộ kiến thức! Bắt đầu vòng ${S.full.round} với vị trí khuyết khác.`);pool=kus;}
+  // ưu tiên: kiến thức chưa từng làm → mức quan trọng → độ chính xác thấp
+  const sc=k=>{const st=k.qs.map(id=>S.qs[id]).filter(Boolean);const ever=st.length>0;
+    const acc=st.length?st.reduce((a,s)=>a+s.ok,0)/st.reduce((a,s)=>a+s.n,0):0;
+    return (ever?0:1000)+k.star*10+(1-acc)*8+Math.random()*6;};
+  const k=pool.sort((a,b)=>sc(b)-sc(a))[0];
+  // chọn câu trong KU: ít lần làm nhất (đổi vị trí khuyết), cân bằng level
+  const qs=k.qs.map(id=>QM[id]);const minN=Math.min(...qs.map(q=>(S.qs[q.id]||{n:0}).n));
+  let cand=qs.filter(q=>(S.qs[q.id]||{n:0}).n===minN);
+  const tot=S.full.lv[1]+S.full.lv[2]+S.full.lv[3]+1;
+  const deficit=lv=>LV_TARGET[lv]-(S.full.lv[lv]/tot);
+  cand=shuffle(cand).sort((a,b)=>deficit(b.lv)-deficit(a.lv));
+  return cand[0].id;
+}
+RENDER.full=function(){
+  if(F.hi<0){let cur=S.full.cur;if(!cur||!QM[cur]||!chOn(QM[cur].ch)||S.full.done[QM[cur].ku]===cur){cur=pickFull();S.full.cur=cur;save();}F.hist=[cur];F.hi=0;}
+  drawF();
+};
+function drawF(){
+  const kus=Object.values(KUM).filter(k=>chOn(k.ch));
+  const doneR=kus.filter(k=>S.full.done[k.id]).length;
+  const c=coverage();
+  const q=QM[F.hist[F.hi]];const ss=F.sess[q.id];
+  $("#v-full").innerHTML=`
+  <div class="card"><div class="row"><b>🎯 전체 범위 빈칸 연습</b><span class="tag ch">Vòng ${S.full.round}</span><span class="spacer"></span><button class="btn ghost" id="f-restart">↺ Bắt đầu lại vòng 1</button></div>
+   <div class="grid g4" style="margin-top:12px">
+    <div><div class="muted">Vòng này: ${doneR}/${kus.length} đơn vị kiến thức</div><div class="progress"><i style="width:${pct(doneR,kus.length)}%"></i></div></div>
+    <div><div class="muted">Kiến thức đã kiểm tra (tổng): ${pct(c.kuSeen,c.kus)}%</div><div class="progress"><i style="width:${pct(c.kuSeen,c.kus)}%"></i></div></div>
+    <div><div class="muted">Câu 빈칸 đã gặp: ${c.qSeen}/${c.qs}</div><div class="progress"><i style="width:${pct(c.qSeen,c.qs)}%"></i></div></div>
+    <div><div class="muted">Level vòng này: L1 ${S.full.lv[1]} · L2 ${S.full.lv[2]} · L3 ${S.full.lv[3]}</div><div class="hint">mục tiêu 20% / 50% / 30%</div></div>
+   </div></div>
+  <div class="paper">${qHeadHTML(q,"문제 "+(F.hi+1)+".")}
+   <div class="qinst">다음 문장의 빈칸에 알맞은 말을 쓰시오.</div>
+   <div class="qtext">${blankHTML(q,{inputs:ss?ss.inputs:[],graded:ss?ss.g:null})}</div>
+   <div class="qbar">
+    <button class="btn" id="b-prev" ${F.hi===0?"disabled":""}>◀ 이전 문제</button>
+    <button class="btn flag ${S.flag[q.id]?"on":""}" id="b-flag">${S.flag[q.id]?"★ 미확실 표시됨":"☆ 미확실 표시"}</button>
+    <span class="spacer"></span>
+    ${ss?"":'<button class="btn pri" id="b-sub">제출</button>'}
+    <button class="btn ${ss?"pri":""}" id="b-next" ${ss||F.hi<F.hist.length-1?"":"disabled"}>다음 문제 ▶</button>
+   </div>
+   <div class="hint" style="margin-top:6px">Phải nộp câu hiện tại mới sang câu mới, để không kiến thức nào bị bỏ qua.</div>
+   <div id="p-res">${ss?resultHTML(q,ss.inputs,ss.g):""}</div>
+  </div>
+  <div class="card" style="margin-top:16px"><h3 style="margin-top:0">🔑 Từ khóa hay điền sai</h3>${kwHTML(12)}</div>`;
+  const ins=wireInputs($("#v-full"),act=>{if(act==="submit")submit();else next();});
+  if(!ss&&ins[0])ins[0].focus({preventScroll:true});
+  function submit(){const inputs=ins.map(x=>x.value);
+    if(inputs.every(v=>!v.trim())&&!confirm("Bạn chưa điền chỗ trống nào. Vẫn nộp?"))return;
+    const g=gradeBlank(q,inputs);recordBlank(q,inputs,g);
+    if(!S.full.done[q.ku]){S.full.done[q.ku]=q.id;S.full.lv[q.lv]++;}save();
+    F.sess[q.id]={inputs,g};drawF();$("#b-next")&&$("#b-next").focus({preventScroll:true});}
+  function next(){if(F.hi<F.hist.length-1){F.hi++;drawF();return;}
+    if(!F.sess[q.id])return;const id=pickFull();S.full.cur=id;save();
+    if(F.sess[id])delete F.sess[id];F.hist.push(id);F.hi++;drawF();}
+  $("#b-prev").onclick=()=>{if(F.hi>0){F.hi--;drawF();}};
+  $("#b-next").onclick=next;
+  if($("#b-sub"))$("#b-sub").onclick=submit;
+  $("#b-flag").onclick=()=>{if(S.flag[q.id])delete S.flag[q.id];else S.flag[q.id]=1;save();drawF();};
+  $("#f-restart").onclick=()=>{if(!confirm("Đặt lại tiến độ vòng về vòng 1? (Thống kê đúng/sai vẫn được giữ.)"))return;
+    S.full={round:1,done:{},cur:null,lv:{1:0,2:0,3:0}};save();F.hist=[];F.hi=-1;F.sess={};RENDER.full();};
+}
+
+/* ==========================================================
+   O/X
+   ========================================================== */
+const OXP={list:[],i:0,sess:{},opt:{only:"all"},reset(){this.list=[];this.i=0;this.sess={};},
+  build(){let L=OXS.filter(o=>chOn(o.ch));if(this.opt.only==="wrong")L=L.filter(o=>S.wrong[o.id]);
+    if(this.opt.only==="new")L=L.filter(o=>!S.ox[o.id]);if(this.opt.only==="flag")L=L.filter(o=>S.flag[o.id]);
+    this.list=shuffle(L);this.i=0;this.sess={};}};
+RENDER.ox=function(){
+  if(!OXP.list.length)OXP.build();
+  const o=OXP.list[OXP.i];
+  const ok=Object.values(OXP.sess).filter(x=>x.ok).length;
+  $("#v-ox").innerHTML=`<div class="card"><div class="row"><b>⭕❌ O/X 연습</b><span class="spacer"></span>
+   <select id="ox-only"><option value="all">Tất cả</option><option value="new" ${OXP.opt.only==="new"?"selected":""}>Chưa làm</option><option value="wrong" ${OXP.opt.only==="wrong"?"selected":""}>Trong 오답노트</option><option value="flag" ${OXP.opt.only==="flag"?"selected":""}>☆ Chưa chắc</option></select>
+   <button class="btn ghost" id="ox-sh">🔀 Trộn lại</button></div></div>
+  ${!o?'<div class="card empty">Không có câu O/X nào khớp bộ lọc.</div>':`
+  <div class="progress"><i style="width:${pct(OXP.i+1,OXP.list.length)}%"></i></div>
+  <div class="pmeta"><span>Câu ${OXP.i+1} / ${OXP.list.length}</span><span>Đúng ${ok}/${Object.keys(OXP.sess).length}</span></div>
+  <div class="paper">${qHeadHTML(o,"문제 "+(OXP.i+1)+".",true)}
+   <div class="qinst">다음 문장이 맞으면 O, 틀리면 X를 고르시오.</div>
+   <div class="qtext oxtext">${esc(o.text)}</div>
+   <div class="oxbtns"><button class="o" data-a="O">O</button><button class="x" data-a="X">X</button></div>
+   <div class="qbar"><button class="btn" id="ox-prev" ${OXP.i===0?"disabled":""}>◀ 이전 문제</button>
+    <button class="btn flag ${S.flag[o.id]?"on":""}" id="ox-flag">${S.flag[o.id]?"★ 미확실 표시됨":"☆ 미확실 표시"}</button><span class="spacer"></span>
+    <button class="btn pri" id="ox-next" ${OXP.i>=OXP.list.length-1?"disabled":""}>다음 문제 ▶</button></div>
+   <div id="ox-res"></div></div>`}`;
+  $("#ox-only").onchange=e=>{OXP.opt.only=e.target.value;OXP.build();RENDER.ox();};
+  $("#ox-sh").onclick=()=>{OXP.build();RENDER.ox();};
+  if(!o)return;
+  const ss=OXP.sess[o.id];
+  const showRes=s=>{document.querySelectorAll(".oxbtns button").forEach(b=>{b.disabled=true;if(b.dataset.a===s.a)b.classList.add("sel");});
+    const k=KUM[o.ku];
+    $("#ox-res").innerHTML=`<div class="result ${s.ok?"ok":"ng"}"><div class="verdict">${s.ok?"⭕ 정답!":"❌ 오답"} — Đáp án: <b>${o.ans}</b></div>
+     <div class="why">${esc(o.ex)}</div><h4>Thuật ngữ cần nhớ — ${esc(k.name)}</h4><ul class="terms">${k.terms.map(t=>`<li><b>${esc(t[0])}</b> · ${esc(t[1])}</li>`).join("")}</ul></div>`;};
+  if(ss)showRes(ss);
+  document.querySelectorAll(".oxbtns button").forEach(b=>b.onclick=()=>{if(OXP.sess[o.id])return;const a=b.dataset.a;const r=recordOX(o,a);
+    if(r&&OXP.opt.only==="wrong"){delete S.wrong[o.id];save();}OXP.sess[o.id]={a,ok:r};showRes(OXP.sess[o.id]);});
+  $("#ox-prev").onclick=()=>{OXP.i--;RENDER.ox();};
+  $("#ox-next").onclick=()=>{OXP.i++;RENDER.ox();};
+  $("#ox-flag").onclick=()=>{if(S.flag[o.id])delete S.flag[o.id];else S.flag[o.id]=1;save();RENDER.ox();};
+};
+
+/* ==========================================================
+   모의고사
+   ========================================================== */
+let M=null;
+function makeMock(){
+  const quota={1:2,2:6,3:4};const picked=[];const usedKU=new Set();
+  [3,2,1].forEach(lv=>{const c=shuffle(QS.filter(q=>chOn(q.ch)&&q.lv===lv));
+    for(const q of c){if(picked.filter(x=>x.lv===lv).length>=quota[lv])break;if(usedKU.has(q.ku))continue;picked.push(q);usedKU.add(q.ku);}
+    for(const q of c){if(picked.filter(x=>x.lv===lv).length>=quota[lv])break;if(!picked.includes(q))picked.push(q);}});
+  const blanks=shuffle(picked).map(q=>({t:"b",id:q.id,inputs:[]}));
+  const oxs=shuffle(OXS.filter(o=>chOn(o.ch)&&!usedKU.has(o.ku))).concat(shuffle(OXS.filter(o=>chOn(o.ch)&&usedKU.has(o.ku)))).slice(0,8).map(o=>({t:"o",id:o.id,a:null}));
+  return{items:oxs.concat(blanks),i:0,start:Date.now(),limit:40*60,done:false,fl:{}};
+}
+RENDER.mock=function(){
+  if(!M){$("#v-mock").innerHTML=`<div class="card"><h2>⏱ 모의고사 (Thi thử)</h2>
+   <p class="muted">Giống đề thật: <b>20 câu</b> = 8 câu O/X + 12 câu 빈칸 (Level 1: 2 · Level 2: 6 · Level 3: 4). Thời gian gợi ý 40 phút. Chỉ chấm sau khi bấm <b>전체 제출</b>. Phạm vi: chương ${S.chs.join(", ")}.</p>
+   <button class="btn pri big" id="m-start">시험 시작</button></div>
+   <div class="card"><h3 style="margin-top:0">Lịch sử</h3>${S.mocks.length?`<table class="ku"><tr><th>Ngày</th><th>Chương</th><th>Điểm</th><th>Đúng</th><th>Thời gian</th></tr>${S.mocks.slice().reverse().map(m=>`<tr><td>${new Date(m.ts).toLocaleString()}</td><td>${(m.chs||[]).join(", ")}</td><td><b>${m.score}점</b></td><td>${m.ok}/${m.total}</td><td>${Math.round(m.dur/60)} phút</td></tr>`).join("")}</table>`:'<div class="muted">Chưa có lần thi nào.</div>'}</div>`;
+   $("#m-start").onclick=()=>{M=makeMock();RENDER.mock();};return;}
+  drawM();
+};
+function drawM(){
+  const it=M.items[M.i];const left=M.limit-Math.floor((Date.now()-M.start)/1000);
+  const grid=M.items.map((x,i)=>{let c="";if(i===M.i)c+=" cur";
+    if(M.done)c+=x.ok?" r-ok":" r-ng";else if(x.t==="o"?x.a:x.inputs.some(v=>v&&v.trim()))c+=" done";
+    if(M.fl[i])c+=" fl";return `<button class="${c}" data-i="${i}">${i+1}</button>`;}).join("");
+  let body="";
+  if(it.t==="o"){const o=OXM[it.id];
+    body=`${qHeadHTML(o,"문제 "+(M.i+1)+".",true)}<div class="qinst">다음 문장이 맞으면 O, 틀리면 X를 고르시오.</div><div class="qtext oxtext">${esc(o.text)}</div>
+    <div class="oxbtns"><button class="o ${it.a==="O"?"sel":""}" data-a="O" ${M.done?"disabled":""}>O</button><button class="x ${it.a==="X"?"sel":""}" data-a="X" ${M.done?"disabled":""}>X</button></div>
+    ${M.done?`<div class="result ${it.ok?"ok":"ng"}"><div class="verdict">${it.ok?"⭕ 정답":"❌ 오답"} — Đáp án: ${o.ans}${it.a?" · Bạn chọn: "+it.a:" · Bỏ trống"}</div><div class="why">${esc(o.ex)}</div></div>`:""}`;}
+  else{const q=QM[it.id];
+    body=`${qHeadHTML(q,"문제 "+(M.i+1)+".")}<div class="qinst">다음 문장의 빈칸에 알맞은 말을 쓰시오.</div>
+    <div class="qtext">${blankHTML(q,{inputs:it.inputs,graded:M.done?it.g:null})}</div>${M.done?resultHTML(q,it.inputs,it.g):""}`;}
+  $("#v-mock").innerHTML=`<div class="card"><div class="row"><b>⏱ 모의고사</b>${M.done?`<span class="tag ch">Kết quả: ${M.score}점 · đúng ${M.ok}/${M.items.length}</span>`:`<span class="timer ${left<300?"low":""}" id="m-timer">${fmt(left)}</span>`}<span class="spacer"></span>
+   ${M.done?'<button class="btn" id="m-new">Làm đề mới</button><button class="btn ghost" id="m-exit">Đóng</button>':'<button class="btn pri" id="m-submit">전체 제출</button>'}</div>
+   <div class="mgrid">${grid}</div>${M.done?'<div class="hint">Xanh = đúng, đỏ = sai. Bấm số câu để xem giải thích. Câu sai đã được thêm vào 오답노트.</div>':'<div class="hint">Ô màu xanh nhạt = đã trả lời; chấm cam = đánh dấu chưa chắc.</div>'}</div>
+   <div class="paper">${body}
+   <div class="qbar"><button class="btn" id="m-prev" ${M.i===0?"disabled":""}>◀ 이전 문제</button>
+    ${M.done?"":`<button class="btn flag ${M.fl[M.i]?"on":""}" id="m-flag">${M.fl[M.i]?"★ 미확실":"☆ 미확실 표시"}</button>`}<span class="spacer"></span>
+    <button class="btn pri" id="m-next" ${M.i>=M.items.length-1?"disabled":""}>다음 문제 ▶</button></div></div>`;
+  const keep=()=>{if(it.t==="b"&&!M.done)it.inputs=[...document.querySelectorAll("#v-mock .qtext input")].map(x=>x.value);};
+  if(it.t==="b"){const ins=wireInputs($("#v-mock"),()=>{keep();if(M.i<M.items.length-1){M.i++;drawM();}});ins.forEach(x=>x.addEventListener("input",keep));if(!M.done&&ins[0])ins[0].focus({preventScroll:true});}
+  else document.querySelectorAll("#v-mock .oxbtns button").forEach(b=>b.onclick=()=>{it.a=b.dataset.a;drawM();});
+  document.querySelectorAll(".mgrid button").forEach(b=>b.onclick=()=>{keep();M.i=+b.dataset.i;drawM();});
+  $("#m-prev").onclick=()=>{keep();M.i--;drawM();};
+  $("#m-next").onclick=()=>{keep();M.i++;drawM();};
+  if($("#m-flag"))$("#m-flag").onclick=()=>{keep();M.fl[M.i]=!M.fl[M.i];drawM();};
+  if($("#m-submit"))$("#m-submit").onclick=()=>{keep();const un=M.items.filter(x=>x.t==="o"?!x.a:!x.inputs.some(v=>v&&v.trim())).length;
+    if(!confirm(un?`Còn ${un} câu chưa trả lời. Nộp bài?`:"Nộp bài và chấm điểm?"))return;gradeMock();};
+  if($("#m-new"))$("#m-new").onclick=()=>{M=makeMock();drawM();};
+  if($("#m-exit"))$("#m-exit").onclick=()=>{M=null;RENDER.mock();};
+  clearInterval(drawM._t);if(!M.done)drawM._t=setInterval(()=>{const l=M.limit-Math.floor((Date.now()-M.start)/1000);const el=$("#m-timer");if(!el){clearInterval(drawM._t);return;}
+    el.textContent=fmt(l);el.classList.toggle("low",l<300);if(l<=0){clearInterval(drawM._t);toast("Hết giờ! Tự động nộp bài.");keep();gradeMock();}},1000);
+}
+function fmt(s){s=Math.max(0,s);return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");}
+function gradeMock(){
+  let ok=0;M.items.forEach(x=>{if(x.t==="o"){const o=OXM[x.id];x.ok=x.a===o.ans;if(x.a)recordOX(o,x.a);else{S.wrong[o.id]={t:"o",ts:Date.now()};}}
+    else{const q=QM[x.id];while(x.inputs.length<q.blanks.length)x.inputs.push("");x.g=gradeBlank(q,x.inputs);x.ok=x.g.all;recordBlank(q,x.inputs,x.g);}
+    if(x.ok)ok++;});
+  M.done=true;M.ok=ok;M.score=Math.round(ok/M.items.length*100);M.i=0;
+  S.mocks.push({ts:Date.now(),score:M.score,ok,total:M.items.length,dur:Math.floor((Date.now()-M.start)/1000),chs:S.chs.slice()});save();
+  clearInterval(drawM._t);drawM();toast(`Điểm: ${M.score} (${ok}/${M.items.length})`);
+}
+
+/* ==========================================================
+   오답노트
+   ========================================================== */
+RENDER.wrong=function(){
+  const ids=Object.keys(S.wrong).filter(id=>(QM[id]||OXM[id])&&chOn((QM[id]||OXM[id]).ch)).sort((a,b)=>S.wrong[b].ts-S.wrong[a].ts);
+  const fl=Object.keys(S.flag).filter(id=>(QM[id]||OXM[id])&&chOn((QM[id]||OXM[id]).ch));
+  const bW=ids.filter(id=>QM[id]),oW=ids.filter(id=>OXM[id]);
+  const itemB=id=>{const q=QM[id],k=KUM[q.ku],st=S.qs[id]||{};let full="";q.parts.forEach((p,i)=>{full+=esc(p);if(i<q.blanks.length)full+=`<mark class="a">${esc(q.blanks[i][0])}</mark>`;});
+    return `<div class="item"><div class="row"><span class="tag ch">${CH_NAME[k.ch]}</span><span class="tag lv${q.lv}">L${q.lv}</span><span class="tag">${esc(k.name)}</span><span class="spacer"></span><span class="muted">${st.n||0} lượt · đúng ${st.ok||0}</span><button class="btn ghost" data-del="${id}">✓ Đã nhớ</button></div>
+    <div class="t" style="margin-top:6px">${full}</div>${st.inp?`<div class="alt">Lần gần nhất bạn điền: ${st.inp.map(v=>esc(v||"(trống)")).join(" / ")}</div>`:""}<div class="alt">${esc(q.vi)}</div></div>`;};
+  const itemO=id=>{const o=OXM[id],k=KUM[o.ku];return `<div class="item"><div class="row"><span class="tag ch">${CH_NAME[k.ch]}</span><span class="tag">O/X</span><span class="tag">${esc(k.name)}</span><span class="spacer"></span><button class="btn ghost" data-del="${id}">✓ Đã nhớ</button></div>
+    <div class="t" style="margin-top:6px">${esc(o.text)} → <b>${o.ans}</b></div><div class="alt">${esc(o.ex)}</div></div>`;};
+  $("#v-wrong").innerHTML=`<div class="card"><div class="row"><b>📒 오답노트</b><span class="muted">${bW.length} câu 빈칸 · ${oW.length} câu O/X</span><span class="spacer"></span>
+   <button class="btn pri" id="w-b" ${bW.length?"":"disabled"}>Làm lại câu 빈칸 sai</button><button class="btn" id="w-o" ${oW.length?"":"disabled"}>Làm lại câu O/X sai</button></div>
+   <div class="hint" style="margin-top:6px">Làm lại đúng thì câu tự rời 오답노트. Bấm "✓ Đã nhớ" để xóa thủ công.</div></div>
+   <h3>빈칸</h3>${bW.length?bW.map(itemB).join(""):'<div class="card empty">Không có câu 빈칸 sai 👍</div>'}
+   <h3>O/X</h3>${oW.length?oW.map(itemO).join(""):'<div class="card empty">Không có câu O/X sai 👍</div>'}
+   <h3>☆ Câu đánh dấu chưa chắc (${fl.length})</h3>${fl.length?fl.map(id=>QM[id]?itemB(id):itemO(id)).join("").replace(/data-del=/g,"data-unflag="):'<div class="card empty">Chưa đánh dấu câu nào.</div>'}`;
+  document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{delete S.wrong[b.dataset.del];save();RENDER.wrong();});
+  document.querySelectorAll("[data-unflag]").forEach(b=>{b.textContent="✕ Bỏ đánh dấu";b.onclick=()=>{delete S.flag[b.dataset.unflag];save();RENDER.wrong();};});
+  $("#w-b").onclick=()=>{Object.assign(P.opt,{only:"wrong",ord:"rand",lv:"all",sec:"all",ku:null});P.build();P._built=true;show("blank");};
+  $("#w-o").onclick=()=>{OXP.opt.only="wrong";OXP.build();show("ox");};
+};
+
+/* ==========================================================
+   지식 추적 (knowledge tracking) + thống kê + dữ liệu
+   ========================================================== */
+function kuStatus(k){const st=k.qs.map(id=>S.qs[id]).filter(Boolean);
+  if(!st.length)return{lv:0,label:"Chưa kiểm tra",acc:null,seen:0};
+  const n=st.reduce((a,s)=>a+s.n,0),ok=st.reduce((a,s)=>a+s.ok,0);const acc=ok/n;
+  const lastOK=st.filter(s=>s.lastOK).length/st.length;
+  if(st.length>=Math.min(2,k.qs.length)&&acc>=.8&&lastOK>=.8)return{lv:3,label:"Thành thạo",acc,seen:st.length};
+  if(acc>=.5)return{lv:2,label:"Đang học",acc,seen:st.length};
+  return{lv:1,label:"Cần ôn",acc,seen:st.length};}
+RENDER.track=function(){
+  const rows=S.chs.map(ch=>{const ks=Object.values(KUM).filter(k=>k.ch===ch);
+    const sts=ks.map(kuStatus);const seen=sts.filter(s=>s.lv>0).length,mast=sts.filter(s=>s.lv===3).length;
+    return `<div class="stat"><b>${CH_NAME[ch]}</b><span>Đã kiểm tra ${seen}/${ks.length} · thành thạo ${mast}</span><div class="progress" style="margin-top:6px"><i style="width:${pct(seen,ks.length)}%"></i></div></div>`;}).join("");
+  const table=S.chs.map(ch=>{const ks=Object.values(KUM).filter(k=>k.ch===ch);
+    return `<h3>${CH_NAME[ch]}</h3><div class="card" style="padding:6px 10px;overflow-x:auto"><table class="ku"><tr><th>Mục</th><th>Đơn vị kiến thức</th><th>Quan trọng</th><th>Câu 빈칸</th><th>Đã làm</th><th>Tỷ lệ đúng</th><th>Trạng thái</th><th></th></tr>
+    ${ks.map(k=>{const s=kuStatus(k);return `<tr><td class="muted">${esc(k.sec.split(" ")[0])}</td><td>${esc(k.name)}</td><td style="color:#b4610b">${stars(k.star)}</td><td>${k.qs.length}</td><td>${s.seen}/${k.qs.length}</td>
+     <td>${s.acc===null?"–":`<div class="mini"><i style="width:${Math.round(s.acc*100)}%"></i></div>${Math.round(s.acc*100)}%`}</td><td><span class="badge b${s.lv}">${s.label}</span></td><td><button class="btn ghost" data-ku="${k.id}">Luyện</button></td></tr>`;}).join("")}</table></div>`;}).join("");
+  $("#v-track").innerHTML=`<div class="card"><h2>📊 지식 추적 (theo dõi kiến thức)</h2><div class="muted">Mỗi dòng là một đơn vị kiến thức nhỏ trong chương 4, 5, 8. Mỗi đơn vị có ít nhất 1 câu 빈칸; kiến thức ★★★ có 3–6 câu với vị trí khuyết khác nhau.</div>
+   <div class="grid g3" style="margin-top:12px">${rows}</div></div>
+   <div class="card"><h3 style="margin-top:0">🔑 Từ khóa hay điền sai nhất</h3>${kwHTML(20)}</div>
+   ${table}
+   <div class="card"><h3 style="margin-top:0">💾 Dữ liệu học tập</h3><div class="muted">Tiến độ tự động lưu trong trình duyệt này (localStorage). Có thể sao lưu và chuyển sang máy khác.</div>
+    <div class="row" style="margin-top:10px"><button class="btn" id="d-exp">Xuất file sao lưu (.json)</button><label class="btn" style="display:inline-block">Nhập file sao lưu<input type="file" id="d-imp" accept=".json,application/json" hidden></label><span class="spacer"></span><button class="btn ghost" id="d-reset" style="color:var(--ng)">Xóa toàn bộ tiến độ</button></div></div>`;
+  document.querySelectorAll("[data-ku]").forEach(b=>b.onclick=()=>{Object.assign(P.opt,{ku:b.dataset.ku,only:"all",lv:"all",sec:"all",ord:"seq"});P.build();P._built=true;show("blank");});
+  $("#d-exp").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:"application/json"}));a.download="경영학원론_v2_진도.json";a.click();};
+  $("#d-imp").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{S=Object.assign(freshState(),JSON.parse(r.result));save();toast("Đã nhập dữ liệu");RENDER.track();renderChips();}catch(err){toast("File không hợp lệ");}};r.readAsText(f);};
+  $("#d-reset").onclick=()=>{if(confirm("Xóa toàn bộ tiến độ, 오답노트, thống kê? Không thể hoàn tác.")){S=freshState();save();P.reset();OXP.reset();F.hist=[];F.hi=-1;F.sess={};renderChips();toast("Đã xóa");RENDER.track();}};
+};
+
+/* ---------- boot ---------- */
+renderChips();show("home");
+
+</script>
+</body>
+</html>
