@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>경영학원론 기말고사 연습 v2</title>
+<meta name="claude:search" content="Trang luyện thi cuối kỳ môn 경영학원론 (Nguyên lý quản trị) chương 4, 5, 8 với câu hỏi điền vào chỗ trống trong câu tiếng Hàn hoàn chỉnh, câu O/X và đề thi thử 20 câu. Người học gõ đáp án ngay trong câu, xem câu hoàn chỉnh, giải thích tiếng Việt và thuật ngữ cần nhớ. Có sổ câu sai, theo dõi tiến độ kiến thức và thống kê từ khóa hay sai, giống một tờ đề thi trên giấy.">
 <style>
 :root{
   --bg:#f6f4ef; --paper:#fffdf8; --ink:#1f2430; --sub:#5d6474; --line:#e3ddd0;
@@ -136,6 +137,9 @@ table.ku tr:hover td{background:#faf7f0}
 .lvbar i{display:block}
 .legend{display:flex;gap:14px;font-size:.8rem;color:var(--sub)}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.modal{position:fixed;inset:0;background:rgba(20,24,34,.45);display:none;align-items:center;justify-content:center;z-index:100;padding:16px}
+.modal.on{display:flex}
+.mbox{background:var(--paper);border-radius:14px;padding:20px 22px;max-width:420px;width:100%;box-shadow:0 10px 40px rgba(0,0,0,.25);font-size:1rem}
 @media (max-width:640px){
   .paper{padding:16px 14px}
   .qtext{font-size:1.08rem;line-height:2.25;padding:10px}
@@ -174,6 +178,7 @@ table.ku tr:hover td{background:#faf7f0}
   <section class="view" id="v-track"></section>
 </main>
 <div class="toast" id="toast"></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="mbox"><div id="modal-msg"></div><div class="row end" style="margin-top:16px"><button class="btn ghost" id="modal-no">Hủy</button><button class="btn pri" id="modal-ok">Đồng ý</button></div></div></div>
 <script>
 const KU=[],QB=[],OX=[];
 // ===== CHƯƠNG 4. 경영환경론 =====
@@ -736,6 +741,9 @@ const norm=s=>String(s||"").normalize("NFC").toLowerCase().replace(/[\s·・‧�
 const chOn=ch=>S.chs.includes(ch);
 const stars=n=>"★".repeat(n)+"☆".repeat(3-n);
 function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("on");clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove("on"),2200);}
+function ask(msg,okLabel){return new Promise(res=>{const m=$("#modal");$("#modal-msg").textContent=msg;$("#modal-ok").textContent=okLabel||"Đồng ý";m.classList.add("on");
+  const done=v=>{m.classList.remove("on");$("#modal-ok").onclick=$("#modal-no").onclick=null;res(v);};
+  $("#modal-ok").onclick=()=>done(true);$("#modal-no").onclick=()=>done(false);setTimeout(()=>$("#modal-ok").focus(),30);});}
 function pct(a,b){return b?Math.round(a/b*100):0;}
 
 /* ---------- grading ---------- */
@@ -921,8 +929,8 @@ function drawP(){
   </div>`;
   const ins=wireInputs(box,act=>{if(act==="submit")submit();else next();});
   if(!ss&&ins[0])ins[0].focus({preventScroll:true});
-  function submit(){const inputs=ins.map(x=>x.value);
-    if(inputs.every(v=>!v.trim())&&!confirm("Bạn chưa điền chỗ trống nào. Vẫn nộp?"))return;
+  async function submit(){const inputs=ins.map(x=>x.value);
+    if(inputs.every(v=>!v.trim())&&!(await ask("Bạn chưa điền chỗ trống nào. Vẫn nộp?","Nộp")))return;
     const g=gradeBlank(q,inputs);recordBlank(q,inputs,g);
     if(g.all&&P.opt.only==="wrong"){delete S.wrong[q.id];save();toast("Đúng rồi! Đã xóa khỏi 오답노트");}
     P.sess[q.id]={inputs,g};drawP();$("#b-next")&&$("#b-next").focus({preventScroll:true});}
@@ -989,8 +997,8 @@ function drawF(){
   <div class="card" style="margin-top:16px"><h3 style="margin-top:0">🔑 Từ khóa hay điền sai</h3>${kwHTML(12)}</div>`;
   const ins=wireInputs($("#v-full"),act=>{if(act==="submit")submit();else next();});
   if(!ss&&ins[0])ins[0].focus({preventScroll:true});
-  function submit(){const inputs=ins.map(x=>x.value);
-    if(inputs.every(v=>!v.trim())&&!confirm("Bạn chưa điền chỗ trống nào. Vẫn nộp?"))return;
+  async function submit(){const inputs=ins.map(x=>x.value);
+    if(inputs.every(v=>!v.trim())&&!(await ask("Bạn chưa điền chỗ trống nào. Vẫn nộp?","Nộp")))return;
     const g=gradeBlank(q,inputs);recordBlank(q,inputs,g);
     if(!S.full.done[q.ku]){S.full.done[q.ku]=q.id;S.full.lv[q.lv]++;}save();
     F.sess[q.id]={inputs,g};drawF();$("#b-next")&&$("#b-next").focus({preventScroll:true});}
@@ -1001,7 +1009,7 @@ function drawF(){
   $("#b-next").onclick=next;
   if($("#b-sub"))$("#b-sub").onclick=submit;
   $("#b-flag").onclick=()=>{if(S.flag[q.id])delete S.flag[q.id];else S.flag[q.id]=1;save();drawF();};
-  $("#f-restart").onclick=()=>{if(!confirm("Đặt lại tiến độ vòng về vòng 1? (Thống kê đúng/sai vẫn được giữ.)"))return;
+  $("#f-restart").onclick=async()=>{if(!(await ask("Đặt lại tiến độ vòng về vòng 1? (Thống kê đúng/sai vẫn được giữ.)","Đặt lại")))return;
     S.full={round:1,done:{},cur:null,lv:{1:0,2:0,3:0}};save();F.hist=[];F.hi=-1;F.sess={};RENDER.full();};
 }
 
@@ -1094,8 +1102,8 @@ function drawM(){
   $("#m-prev").onclick=()=>{keep();M.i--;drawM();};
   $("#m-next").onclick=()=>{keep();M.i++;drawM();};
   if($("#m-flag"))$("#m-flag").onclick=()=>{keep();M.fl[M.i]=!M.fl[M.i];drawM();};
-  if($("#m-submit"))$("#m-submit").onclick=()=>{keep();const un=M.items.filter(x=>x.t==="o"?!x.a:!x.inputs.some(v=>v&&v.trim())).length;
-    if(!confirm(un?`Còn ${un} câu chưa trả lời. Nộp bài?`:"Nộp bài và chấm điểm?"))return;gradeMock();};
+  if($("#m-submit"))$("#m-submit").onclick=async()=>{keep();const un=M.items.filter(x=>x.t==="o"?!x.a:!x.inputs.some(v=>v&&v.trim())).length;
+    if(!(await ask(un?`Còn ${un} câu chưa trả lời. Nộp bài?`:"Nộp bài và chấm điểm?","전체 제출")))return;gradeMock();};
   if($("#m-new"))$("#m-new").onclick=()=>{M=makeMock();drawM();};
   if($("#m-exit"))$("#m-exit").onclick=()=>{M=null;RENDER.mock();};
   clearInterval(drawM._t);if(!M.done)drawM._t=setInterval(()=>{const l=M.limit-Math.floor((Date.now()-M.start)/1000);const el=$("#m-timer");if(!el){clearInterval(drawM._t);return;}
@@ -1158,11 +1166,16 @@ RENDER.track=function(){
    <div class="card"><h3 style="margin-top:0">🔑 Từ khóa hay điền sai nhất</h3>${kwHTML(20)}</div>
    ${table}
    <div class="card"><h3 style="margin-top:0">💾 Dữ liệu học tập</h3><div class="muted">Tiến độ tự động lưu trong trình duyệt này (localStorage). Có thể sao lưu và chuyển sang máy khác.</div>
-    <div class="row" style="margin-top:10px"><button class="btn" id="d-exp">Xuất file sao lưu (.json)</button><label class="btn" style="display:inline-block">Nhập file sao lưu<input type="file" id="d-imp" accept=".json,application/json" hidden></label><span class="spacer"></span><button class="btn ghost" id="d-reset" style="color:var(--ng)">Xóa toàn bộ tiến độ</button></div></div>`;
+    <div class="row" style="margin-top:10px"><button class="btn" id="d-exp">Xuất file sao lưu (.json)</button><label class="btn" style="display:inline-block">Nhập từ file<input type="file" id="d-imp" accept=".json,application/json" hidden></label><button class="btn" id="d-paste">Nhập từ văn bản đã dán</button><span class="spacer"></span><button class="btn ghost" id="d-reset" style="color:var(--ng)">Xóa toàn bộ tiến độ</button></div>
+    <div id="d-area" hidden style="margin-top:10px"><textarea id="d-box" rows="4" style="width:100%;font-size:.8rem;border:1px solid var(--line);border-radius:8px;padding:8px" placeholder="Dữ liệu sao lưu (JSON)"></textarea><div class="row"><button class="btn ghost" id="d-copy">Sao chép</button><span class="hint">Nếu trình xem chặn tải file, hãy sao chép đoạn này và dán lại khi nhập.</span></div></div></div>`;
   document.querySelectorAll("[data-ku]").forEach(b=>b.onclick=()=>{Object.assign(P.opt,{ku:b.dataset.ku,only:"all",lv:"all",sec:"all",ord:"seq"});P.build();P._built=true;show("blank");});
-  $("#d-exp").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:"application/json"}));a.download="경영학원론_v2_진도.json";a.click();};
-  $("#d-imp").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{S=Object.assign(freshState(),JSON.parse(r.result));save();toast("Đã nhập dữ liệu");RENDER.track();renderChips();}catch(err){toast("File không hợp lệ");}};r.readAsText(f);};
-  $("#d-reset").onclick=()=>{if(confirm("Xóa toàn bộ tiến độ, 오답노트, thống kê? Không thể hoàn tác.")){S=freshState();save();P.reset();OXP.reset();F.hist=[];F.hi=-1;F.sess={};renderChips();toast("Đã xóa");RENDER.track();}};
+  $("#d-exp").onclick=()=>{const txt=JSON.stringify(S);$("#d-box").value=txt;$("#d-area").hidden=false;
+    try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"application/json"}));a.download="경영학원론_v2_진도.json";a.click();}catch(e){}};
+  $("#d-copy").onclick=async()=>{const t=$("#d-box");t.select();try{await navigator.clipboard.writeText(t.value);toast("Đã sao chép");}catch(e){try{document.execCommand("copy");toast("Đã sao chép");}catch(_){toast("Hãy tự chọn và sao chép đoạn văn bản");}}};
+  const loadJSON=txt=>{try{S=Object.assign(freshState(),JSON.parse(txt));save();P.reset();OXP.reset();F.hist=[];F.hi=-1;F.sess={};toast("Đã nhập dữ liệu");renderChips();RENDER.track();}catch(err){toast("Dữ liệu không hợp lệ");}};
+  $("#d-paste").onclick=()=>{$("#d-area").hidden=false;const v=$("#d-box").value.trim();if(v)loadJSON(v);else{$("#d-box").focus();toast("Dán dữ liệu sao lưu vào ô rồi bấm lại");}};
+  $("#d-imp").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>loadJSON(r.result);r.readAsText(f);};
+  $("#d-reset").onclick=async()=>{if(await ask("Xóa toàn bộ tiến độ, 오답노트, thống kê? Không thể hoàn tác.","Xóa hết")){S=freshState();save();P.reset();OXP.reset();F.hist=[];F.hi=-1;F.sess={};renderChips();toast("Đã xóa");RENDER.track();}};
 };
 
 /* ---------- boot ---------- */
